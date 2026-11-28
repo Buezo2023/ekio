@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Every generated exercise is well formed
+        run: npm run sessions:check
+
+      - name: Pronunciation scorer
+        run: npm run pronunciation:check
+
+      - name: Audio manifest up to date, no clip missing
+        run: npm run audio:check
+
+      - name: Every exercise has its audio
+        run: npm run audio:coverage
+
+      - name: Type check and production build
+        run: npm run build

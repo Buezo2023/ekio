@@ -1,0 +1,57 @@
+customHeaders:
+  - pattern: '**'
+    headers:
+      - key: X-Content-Type-Options
+        value: nosniff
+      - key: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - key: X-Frame-Options
+        value: DENY
+      - key: Permissions-Policy
+        value: 'microphone=(self), camera=(), geolocation=(), payment=(), usb=()'
+      - key: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+  - pattern: '/'
+    headers:
+      - key: Cache-Control
+        value: 'no-cache, s-maxage=0'
+  - pattern: '/index.html'
+    headers:
+      - key: Cache-Control
+        value: 'no-cache, s-maxage=0'
+  - pattern: '/sw.js'
+    headers:
+      - key: Cache-Control
+        value: 'no-cache, s-maxage=0'
+  - pattern: '/manifest.webmanifest'
+    headers:
+      - key: Cache-Control
+        value: 'no-cache, s-maxage=0'
+  - pattern: '/assets/*'
+    headers:
+      - key: Cache-Control
+        value: 'public, max-age=31536000, immutable'
+  - pattern: '/audio/*'
+    headers:
+      - key: Cache-Control
+        value: 'public, max-age=2592000'
+  - pattern: '/audio/us/*'
+    headers:
+      - key: Cache-Control
+        value: 'public, max-age=2592000'
+  - pattern: '/audio/gb/*'
+    headers:
+      - key: Cache-Control
+        value: 'public, max-age=2592000'
+  - pattern: '/img/*'
+    headers:
+      - key: Cache-Control
+        value: 'public, max-age=2592000'
+  - pattern: '/img/book/*'
+    headers:
+      - key: Cache-Control
+        value: 'public, max-age=2592000'
+  - pattern: '/brand/*'
+    headers:
+      - key: Cache-Control
+        value: 'public, max-age=604800'

@@ -1,0 +1,358 @@
+/* ================================================================== */
+/*  Launch fixes: safe areas, mobile inputs, motion, new components    */
+/*  Loaded last so these rules win over the screen stylesheets.        */
+/* ================================================================== */
+
+/* ---- iPhone notch and home bar (index.html: viewport-fit=cover) ---- */
+
+.onboarding {
+  padding-top: max(20px, env(safe-area-inset-top));
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.lesson-head {
+  padding-top: max(15px, env(safe-area-inset-top));
+}
+
+.lesson-shell {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.results-shell {
+  padding-top: max(24px, env(safe-area-inset-top));
+  padding-bottom: max(60px, calc(24px + env(safe-area-inset-bottom)));
+}
+
+@media (max-width: 1020px) {
+  .mobile-top {
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-right: max(20px, env(safe-area-inset-right));
+    padding-left: max(20px, env(safe-area-inset-left));
+  }
+
+  .mobile-nav {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
+  }
+
+  .mobile-nav__item {
+    min-height: 48px;
+    font-size: 11.5px;
+  }
+
+  .page {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---- Notifications: always above the mobile tab bar ---------------- */
+
+.toast-stack {
+  bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 1020px) {
+  .toast-stack {
+    right: 16px;
+    left: 16px;
+    bottom: calc(92px + env(safe-area-inset-bottom));
+    max-width: none;
+  }
+}
+
+/* ---- Text fields: 16px on phones so iOS does not zoom the page ----- */
+
+@media (max-width: 760px) {
+  .input,
+  .input--area,
+  .input--code,
+  .dictado-input,
+  .flash-guess__input,
+  .booth-textarea,
+  .crossword-cell input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* ---- Long button labels wrap instead of overflowing on phones ------ */
+
+@media (max-width: 520px) {
+  .btn--lg,
+  .voicelab-submit .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .voicelab-submit {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ---- Reduced motion: no animations, instant transitions ------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .pulse-dot,
+  .confetti {
+    animation: none !important;
+  }
+}
+
+/* ---- Keyboard focus is always visible ------------------------------ */
+
+:where(button, [role='button'], a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--wca-gold, #ffbb23);
+  outline-offset: 2px;
+}
+
+/* ---- Lists that are now semantic <ol> elements --------------------- */
+
+ol.voicelab-flow,
+ol.route-track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- Game grids: comfortable cells, scroll sideways on phones ------ */
+
+.sopa-scroll,
+.crossword-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+@media (max-width: 760px) {
+  .sopa-grid {
+    grid-template-columns: repeat(var(--cols), 32px);
+    width: max-content;
+  }
+
+  .sopa-cell {
+    min-width: 32px;
+    min-height: 32px;
+    font-size: 14px;
+  }
+
+  .crossword-grid {
+    grid-template-columns: repeat(var(--cols), 34px);
+    width: max-content;
+    max-width: none;
+  }
+}
+
+.sopa-list__count {
+  flex-wrap: wrap;
+}
+
+/* ---- Lab: the sound strip shows that it scrolls --------------------- */
+
+.lab-sound-strip {
+  scrollbar-width: thin;
+}
+
+.lab-sound-strip::-webkit-scrollbar {
+  display: block;
+  height: 6px;
+}
+
+.lab-sound-strip::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(21, 82, 102, 0.3);
+}
+
+/* ---- Small shared pieces ------------------------------------------- */
+
+.text-link--danger {
+  color: var(--coral-deep, #b3261e);
+}
+
+.emphasis-word {
+  padding: 0 0.15em;
+  border-radius: 6px;
+  background: var(--wca-gold, #ffbb23);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.backup-reminder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+}
+
+.backup-reminder > svg {
+  flex: none;
+  color: var(--teal);
+}
+
+.backup-reminder > div {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.backup-reminder span {
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@media (max-width: 520px) {
+  .backup-reminder {
+    flex-wrap: wrap;
+  }
+}
+
+.recorder__confirm,
+.voicelab-history__confirm,
+.crossword-actions__confirm,
+.bingo-switch,
+.shop-item__confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 13px;
+}
+
+.recorder__confirm {
+  margin-top: 10px;
+}
+
+.voicelab-history__actions {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.voicelab-history__note {
+  margin: 6px 0 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.voicelab-warning {
+  margin: 10px 0 0;
+  color: var(--coral-deep, #b3261e);
+  font-size: 13px;
+}
+
+.voicelab-baseline-missing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.karaoke-note {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.karaoke-skip {
+  margin-top: 10px;
+}
+
+.dialogue-reveal {
+  margin-top: 10px;
+}
+
+.hear-card__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hear-card__title + .hear-card__example {
+  font-size: 16px;
+}
+
+.settings-privacy summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.settings-privacy[open] summary {
+  margin-bottom: 12px;
+}
+
+/* ---- Printable student report (Progreso → Imprimir informe) -------- */
+
+.print-report {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .print-report,
+  .print-report * {
+    visibility: visible;
+  }
+
+  .print-report {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    padding: 0 4mm;
+    color: #1c2b31;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .print-report h1 { margin: 0; font-size: 19px; }
+  .print-report h2 {
+    margin: 20px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid #155266;
+    color: #155266;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .print-report .brand { color: #155266; font-weight: bold; }
+  .print-report .generated { margin: 2px 0 0; color: #5c7078; font-size: 11.5px; }
+  .print-report table { width: 100%; margin-top: 6px; border-collapse: collapse; }
+  .print-report th,
+  .print-report td { padding: 6px 9px; border: 1px solid #cfd9dd; text-align: left; vertical-align: top; }
+  .print-report th { background: #eef3f4; color: #155266; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .print-report .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+  .print-report .cell { padding: 9px 11px; border: 1px solid #cfd9dd; border-radius: 8px; }
+  .print-report .cell strong { display: block; color: #155266; font-size: 17px; }
+  .print-report .cell span { color: #5c7078; font-size: 11px; }
+  .print-report ul { margin: 6px 0 0; padding-left: 18px; }
+  .print-report .done { color: #1e6f4a; }
+  .print-report .pending { color: #8a2b2b; }
+  .print-report footer { margin-top: 24px; padding-top: 8px; border-top: 1px solid #cfd9dd; color: #5c7078; font-size: 11px; }
+
+  .toast-stack,
+  .mobile-nav,
+  .mobile-top {
+    display: none !important;
+  }
+}

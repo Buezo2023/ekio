@@ -1,0 +1,5425 @@
+{
+  "generatedAt": "2026-11-20T21:44:14.835Z",
+  "voices": {
+    "us": [
+      "en-US-AvaMultilingualNeural",
+      "en-US-AndrewMultilingualNeural",
+      "en-US-EmmaMultilingualNeural",
+      "en-US-BrianMultilingualNeural"
+    ],
+    "gb": [
+      "en-GB-SoniaNeural",
+      "en-GB-RyanNeural",
+      "en-GB-LibbyNeural",
+      "en-GB-ThomasNeural"
+    ]
+  },
+  "distribution": {
+    "word": 356,
+    "sentence": 184
+  },
+  "count": 540,
+  "collisions": 1,
+  "items": [
+    {
+      "text": "A clear method.",
+      "key": "a clear method.",
+      "file": "a-clear-method",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "a cup of coffee",
+      "key": "a cup of coffee",
+      "file": "a-cup-of-coffee",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "a dessert",
+      "key": "a dessert",
+      "file": "a-dessert",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "a present",
+      "key": "a present",
+      "file": "a-present",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "a record",
+      "key": "a record",
+      "file": "a-record",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "about",
+      "key": "about",
+      "file": "about",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "account",
+      "key": "account",
+      "file": "account",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "air",
+      "key": "air",
+      "file": "air",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "alphabet",
+      "key": "alphabet",
+      "file": "alphabet",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "an address",
+      "key": "an address",
+      "file": "an-address",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "an object",
+      "key": "an object",
+      "file": "an-object",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "answer",
+      "key": "answer",
+      "file": "answer",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "applicant",
+      "key": "applicant",
+      "file": "applicant",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Are you ready?",
+      "key": "are you ready?",
+      "file": "are-you-ready",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "around",
+      "key": "around",
+      "file": "around",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "arrives",
+      "key": "arrives",
+      "file": "arrives",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "assist",
+      "key": "assist",
+      "file": "assist",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "assistant",
+      "key": "assistant",
+      "file": "assistant",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Audio, video and text.",
+      "key": "audio, video and text.",
+      "file": "audio-video-and-text",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "available",
+      "key": "available",
+      "file": "available",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "baby",
+      "key": "baby",
+      "file": "baby",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "back",
+      "key": "back",
+      "file": "back",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "bad",
+      "key": "bad",
+      "file": "bad",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "bag",
+      "key": "bag",
+      "file": "bag",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "ban",
+      "key": "ban",
+      "file": "ban",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "banana",
+      "key": "banana",
+      "file": "banana",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "bandana",
+      "key": "bandana",
+      "file": "bandana",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "bat",
+      "key": "bat",
+      "file": "bat",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "bath",
+      "key": "bath",
+      "file": "bath",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "because",
+      "key": "because",
+      "file": "because",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "bed",
+      "key": "bed",
+      "file": "bed",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "beet",
+      "key": "beet",
+      "file": "beet",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "before",
+      "key": "before",
+      "file": "before",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "begin",
+      "key": "begin",
+      "file": "begin",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Ben gets red pens.",
+      "key": "ben gets red pens.",
+      "file": "ben-gets-red-pens",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "berry",
+      "key": "berry",
+      "file": "berry",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "bet",
+      "key": "bet",
+      "file": "bet",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "better",
+      "key": "better",
+      "file": "better",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "bin",
+      "key": "bin",
+      "file": "bin",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "bird",
+      "key": "bird",
+      "file": "bird",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "bit",
+      "key": "bit",
+      "file": "bit",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "black",
+      "key": "black",
+      "file": "black",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "blue",
+      "key": "blue",
+      "file": "blue",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "boat",
+      "key": "boat",
+      "file": "boat",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "book",
+      "key": "book",
+      "file": "book",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "books",
+      "key": "books",
+      "file": "books",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "boot",
+      "key": "boot",
+      "file": "boot",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "both",
+      "key": "both",
+      "file": "both",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "bottle",
+      "key": "bottle",
+      "file": "bottle",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "bought",
+      "key": "bought",
+      "file": "bought",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "box",
+      "key": "box",
+      "file": "box",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "boy",
+      "key": "boy",
+      "file": "boy",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "brown",
+      "key": "brown",
+      "file": "brown",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "bus",
+      "key": "bus",
+      "file": "bus",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "cab",
+      "key": "cab",
+      "file": "cab",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "cad",
+      "key": "cad",
+      "file": "cad",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "cake",
+      "key": "cake",
+      "file": "cake",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "call",
+      "key": "call",
+      "file": "call",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "called",
+      "key": "called",
+      "file": "called",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "camera",
+      "key": "camera",
+      "file": "camera",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Can I come in?",
+      "key": "can i come in?",
+      "file": "can-i-come-in",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Can you check the applicant list?",
+      "key": "can you check the applicant list?",
+      "file": "can-you-check-the-applicant-list",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Can you help me?",
+      "key": "can you help me?",
+      "file": "can-you-help-me",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Can you help me set up the app?",
+      "key": "can you help me set up the app?",
+      "file": "can-you-help-me-set-up-the-app",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Can you say that again?",
+      "key": "can you say that again?",
+      "file": "can-you-say-that-again",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Can you send more information?",
+      "key": "can you send more information?",
+      "file": "can-you-send-more-information",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Can you turn on the microphone?",
+      "key": "can you turn on the microphone?",
+      "file": "can-you-turn-on-the-microphone",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "cap",
+      "key": "cap",
+      "file": "cap",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "cape",
+      "key": "cape",
+      "file": "cape",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "car",
+      "key": "car",
+      "file": "car",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "card",
+      "key": "card",
+      "file": "card",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "care",
+      "key": "care",
+      "file": "care",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "cash",
+      "key": "cash",
+      "file": "cash",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "cat",
+      "key": "cat",
+      "file": "cat",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "catch",
+      "key": "catch",
+      "file": "catch",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "caught",
+      "key": "caught",
+      "file": "caught",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Certainly. May I have your full name, please?",
+      "key": "certainly. may i have your full name, please?",
+      "file": "certainly-may-i-have-your-full-name-please",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Certainly. What date works for you?",
+      "key": "certainly. what date works for you?",
+      "file": "certainly-what-date-works-for-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "certificate",
+      "key": "certificate",
+      "file": "certificate",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "chair",
+      "key": "chair",
+      "file": "chair",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "change",
+      "key": "change",
+      "file": "change",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "check",
+      "key": "check",
+      "file": "check",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "check it",
+      "key": "check it",
+      "file": "check-it",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "checked",
+      "key": "checked",
+      "file": "checked",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "cheese",
+      "key": "cheese",
+      "file": "cheese",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "chip",
+      "key": "chip",
+      "file": "chip",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "choice",
+      "key": "choice",
+      "file": "choice",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "choose",
+      "key": "choose",
+      "file": "choose",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "clarity",
+      "key": "clarity",
+      "file": "clarity",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "cleaned",
+      "key": "cleaned",
+      "file": "cleaned",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "clear",
+      "key": "clear",
+      "file": "clear",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "client",
+      "key": "client",
+      "file": "client",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "clock",
+      "key": "clock",
+      "file": "clock",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "coal",
+      "key": "coal",
+      "file": "coal",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "coffee",
+      "key": "coffee",
+      "file": "coffee",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "cold",
+      "key": "cold",
+      "file": "cold",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "communication",
+      "key": "communication",
+      "file": "communication",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "computer",
+      "key": "computer",
+      "file": "computer",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "cookie",
+      "key": "cookie",
+      "file": "cookie",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "core",
+      "key": "core",
+      "file": "core",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "could",
+      "key": "could",
+      "file": "could",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Could you repeat that, please?",
+      "key": "could you repeat that, please?",
+      "file": "could-you-repeat-that-please",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "cub",
+      "key": "cub",
+      "file": "cub",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "cup",
+      "key": "cup",
+      "file": "cup",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "customer",
+      "key": "customer",
+      "file": "customer",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "cut",
+      "key": "cut",
+      "file": "cut",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Daily shadowing builds natural rhythm and clear pronunciation.",
+      "key": "daily shadowing builds natural rhythm and clear pronunciation.",
+      "file": "daily-shadowing-builds-natural-rhythm-and-clear-pronunciation",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "day",
+      "key": "day",
+      "file": "day",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "decided",
+      "key": "decided",
+      "file": "decided",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "decision",
+      "key": "decision",
+      "file": "decision",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "delay",
+      "key": "delay",
+      "file": "delay",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "den",
+      "key": "den",
+      "file": "den",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "develop",
+      "key": "develop",
+      "file": "develop",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Did you get my message?",
+      "key": "did you get my message?",
+      "file": "did-you-get-my-message",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Didja get my message?",
+      "key": "didja get my message?",
+      "file": "didja-get-my-message",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Do you have a pen?",
+      "key": "do you have a pen?",
+      "file": "do-you-have-a-pen",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Do you wanna go?",
+      "key": "do you wanna go?",
+      "file": "do-you-wanna-go",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Do you want to go?",
+      "key": "do you want to go?",
+      "file": "do-you-want-to-go",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "dock",
+      "key": "dock",
+      "file": "dock",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "document",
+      "key": "document",
+      "file": "document",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "dog",
+      "key": "dog",
+      "file": "dog",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "door",
+      "key": "door",
+      "file": "door",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "download",
+      "key": "download",
+      "file": "download",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "drove",
+      "key": "drove",
+      "file": "drove",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "eight",
+      "key": "eight",
+      "file": "eight",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "email",
+      "key": "email",
+      "file": "email",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "family",
+      "key": "family",
+      "file": "family",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "fan",
+      "key": "fan",
+      "file": "fan",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "father",
+      "key": "father",
+      "file": "father",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "find",
+      "key": "find",
+      "file": "find",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "fine",
+      "key": "fine",
+      "file": "fine",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "finish",
+      "key": "finish",
+      "file": "finish",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "finished",
+      "key": "finished",
+      "file": "finished",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "first",
+      "key": "first",
+      "file": "first",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "fish",
+      "key": "fish",
+      "file": "fish",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "fist",
+      "key": "fist",
+      "file": "fist",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "five",
+      "key": "five",
+      "file": "five",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "fly",
+      "key": "fly",
+      "file": "fly",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "food",
+      "key": "food",
+      "file": "food",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "fool",
+      "key": "fool",
+      "file": "fool",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "for",
+      "key": "for",
+      "file": "for",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Friday at nine. Does that work?",
+      "key": "friday at nine. does that work?",
+      "file": "friday-at-nine-does-that-work",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Friday morning, if possible.",
+      "key": "friday morning, if possible.",
+      "file": "friday-morning-if-possible",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "full",
+      "key": "full",
+      "file": "full",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "fun",
+      "key": "fun",
+      "file": "fun",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "game",
+      "key": "game",
+      "file": "game",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Gimme a minute.",
+      "key": "gimme a minute.",
+      "file": "gimme-a-minute",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Give me a minute.",
+      "key": "give me a minute.",
+      "file": "give-me-a-minute",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "go",
+      "key": "go",
+      "file": "go",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "goal",
+      "key": "goal",
+      "file": "goal",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "going to",
+      "key": "going to",
+      "file": "going-to",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "going to → gonna",
+      "key": "going to → gonna",
+      "file": "going-to-gonna",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "gold",
+      "key": "gold",
+      "file": "gold",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "good",
+      "key": "good",
+      "file": "good",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Good afternoon. How can I assist you today?",
+      "key": "good afternoon. how can i assist you today?",
+      "file": "good-afternoon-how-can-i-assist-you-today",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Good afternoon. How may I help you?",
+      "key": "good afternoon. how may i help you?",
+      "file": "good-afternoon-how-may-i-help-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Good afternoon, this is Ana. How may I help you?",
+      "key": "good afternoon, this is ana. how may i help you?",
+      "file": "good-afternoon-this-is-ana-how-may-i-help-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Good morning, World Connect Academy. How may I help you?",
+      "key": "good morning, world connect academy. how may i help you?",
+      "file": "good-morning-world-connect-academy-how-may-i-help-you-1",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Good morning. World Connect Academy, how may I help you?",
+      "key": "good morning. world connect academy, how may i help you?",
+      "file": "good-morning-world-connect-academy-how-may-i-help-you-2",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Good morning, World Connect Academy. My name is [tu nombre]. How may I help you?",
+      "key": "good morning, world connect academy. my name is [tu nombre]. how may i help you?",
+      "file": "good-morning-world-connect-academy-my-name-is-tu-nombre-how-may-i-help-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Good stress makes your English clear and natural.",
+      "key": "good stress makes your english clear and natural.",
+      "file": "good-stress-makes-your-english-clear-and-natural",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Got it.",
+      "key": "got it.",
+      "file": "got-it",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "got to",
+      "key": "got to",
+      "file": "got-to",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "great",
+      "key": "great",
+      "file": "great",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "green",
+      "key": "green",
+      "file": "green",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "hat",
+      "key": "hat",
+      "file": "hat",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "hate",
+      "key": "hate",
+      "file": "hate",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "He plays the guitar.",
+      "key": "he plays the guitar.",
+      "file": "he-plays-the-guitar",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "headphones",
+      "key": "headphones",
+      "file": "headphones",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Hello. I am calling about my certificate.",
+      "key": "hello. i am calling about my certificate.",
+      "file": "hello-i-am-calling-about-my-certificate",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Hello. I would like to change my appointment.",
+      "key": "hello. i would like to change my appointment.",
+      "file": "hello-i-would-like-to-change-my-appointment",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Hello, my name is Ana.",
+      "key": "hello, my name is ana.",
+      "file": "hello-my-name-is-ana",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Hello, my name is ... and this is my final recording.",
+      "key": "hello, my name is ... and this is my final recording.",
+      "file": "hello-my-name-is-and-this-is-my-final-recording",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "help",
+      "key": "help",
+      "file": "help",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "helped",
+      "key": "helped",
+      "file": "helped",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "here",
+      "key": "here",
+      "file": "here",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Hi, I need help with my account.",
+      "key": "hi, i need help with my account.",
+      "file": "hi-i-need-help-with-my-account",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "home",
+      "key": "home",
+      "file": "home",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "hop",
+      "key": "hop",
+      "file": "hop",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "hope",
+      "key": "hope",
+      "file": "hope",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "horse",
+      "key": "horse",
+      "file": "horse",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "hot",
+      "key": "hot",
+      "file": "hot",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "hotel",
+      "key": "hotel",
+      "file": "hotel",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "house",
+      "key": "house",
+      "file": "house",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "How can I assist you today?",
+      "key": "how can i assist you today?",
+      "file": "how-can-i-assist-you-today",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "hut",
+      "key": "hut",
+      "file": "hut",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "I am a student at World Connect Academy.",
+      "key": "i am a student at world connect academy.",
+      "file": "i-am-a-student-at-world-connect-academy",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I am content",
+      "key": "i am content",
+      "file": "i-am-content",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I am going to call her.",
+      "key": "i am going to call her.",
+      "file": "i-am-going-to-call-her",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "I am going to leave now.",
+      "key": "i am going to leave now.",
+      "file": "i-am-going-to-leave-now",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "I called the client.",
+      "key": "i called the client.",
+      "file": "i-called-the-client",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I can help you with the project.",
+      "key": "i can help you with the project.",
+      "file": "i-can-help-you-with-the-project",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "I can join the call now.",
+      "key": "i can join the call now.",
+      "file": "i-can-join-the-call-now",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "I can send it now.",
+      "key": "i can send it now.",
+      "file": "i-can-send-it-now",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I cannot log in to my account.",
+      "key": "i cannot log in to my account.",
+      "file": "i-cannot-log-in-to-my-account",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "I checked the document.",
+      "key": "i checked the document.",
+      "file": "i-checked-the-document",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "I finished the job.",
+      "key": "i finished the job.",
+      "file": "i-finished-the-job",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "I finished the report.",
+      "key": "i finished the report.",
+      "file": "i-finished-the-report",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "I have a question about the third payment.",
+      "key": "i have a question about the third payment.",
+      "file": "i-have-a-question-about-the-third-payment",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "I have got to go.",
+      "key": "i have got to go.",
+      "file": "i-have-got-to-go",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "I have to check it with the client.",
+      "key": "i have to check it with the client.",
+      "file": "i-have-to-check-it-with-the-client",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "I helped the customer.",
+      "key": "i helped the customer.",
+      "file": "i-helped-the-customer",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I hope the note is clear.",
+      "key": "i hope the note is clear.",
+      "file": "i-hope-the-note-is-clear",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "I like this song.",
+      "key": "i like this song.",
+      "file": "i-like-this-song",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "I need a new phone.",
+      "key": "i need a new phone.",
+      "file": "i-need-a-new-phone",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I need help with this task.",
+      "key": "i need help with this task.",
+      "file": "i-need-help-with-this-task",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "I need to speak with a supervisor.",
+      "key": "i need to speak with a supervisor.",
+      "file": "i-need-to-speak-with-a-supervisor",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "I sent the invoice yesterday.",
+      "key": "i sent the invoice yesterday.",
+      "file": "i-sent-the-invoice-yesterday",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "I speak English at work.",
+      "key": "i speak english at work.",
+      "file": "i-speak-english-at-work",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "I think so.",
+      "key": "i think so.",
+      "file": "i-think-so",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "I think that works.",
+      "key": "i think that works.",
+      "file": "i-think-that-works",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I understand. Can you confirm your email?",
+      "key": "i understand. can you confirm your email?",
+      "file": "i-understand-can-you-confirm-your-email",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "I wanna go there.",
+      "key": "i wanna go there.",
+      "file": "i-wanna-go-there",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "I want to check my order.",
+      "key": "i want to check my order.",
+      "file": "i-want-to-check-my-order",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I want to go there.",
+      "key": "i want to go there.",
+      "file": "i-want-to-go-there",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "I want to go to the park.",
+      "key": "i want to go to the park.",
+      "file": "i-want-to-go-to-the-park",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I want to improve my English pronunciation because I want to speak with more clarity and confidence.",
+      "key": "i want to improve my english pronunciation because i want to speak with more clarity and confidence.",
+      "file": "i-want-to-improve-my-english-pronunciation-because-i-want-to-speak-with-more-cla",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "I want to improve my pronunciation.",
+      "key": "i want to improve my pronunciation.",
+      "file": "i-want-to-improve-my-pronunciation",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "I want to pick it up and go on.",
+      "key": "i want to pick it up and go on.",
+      "file": "i-want-to-pick-it-up-and-go-on",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "I will practice sounds, mouth position, air, vibration, vowels and professional speaking.",
+      "key": "i will practice sounds, mouth position, air, vibration, vowels and professional speaking.",
+      "file": "i-will-practice-sounds-mouth-position-air-vibration-vowels-and-professional-spea",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I will work on it today.",
+      "key": "i will work on it today.",
+      "file": "i-will-work-on-it-today",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "I work with international customers.",
+      "key": "i work with international customers.",
+      "file": "i-work-with-international-customers",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "I would like to change my class.",
+      "key": "i would like to change my class.",
+      "file": "i-would-like-to-change-my-class",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I would like to know the price of the course.",
+      "key": "i would like to know the price of the course.",
+      "file": "i-would-like-to-know-the-price-of-the-course",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "identity",
+      "key": "identity",
+      "file": "identity",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I'm going to send it after the call.",
+      "key": "i'm going to send it after the call.",
+      "file": "im-going-to-send-it-after-the-call",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I'm gonna call her.",
+      "key": "i'm gonna call her.",
+      "file": "im-gonna-call-her",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "I'm gonna leave now.",
+      "key": "i'm gonna leave now.",
+      "file": "im-gonna-leave-now",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "I'm gonna send it after the call.",
+      "key": "i'm gonna send it after the call.",
+      "file": "im-gonna-send-it-after-the-call",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I'm looking forward to it.",
+      "key": "i'm looking forward to it.",
+      "file": "im-looking-forward-to-it",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "I'm ready.",
+      "key": "i'm ready.",
+      "file": "im-ready",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "important",
+      "key": "important",
+      "file": "important",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "information",
+      "key": "information",
+      "file": "information",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "international",
+      "key": "international",
+      "file": "international",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "invoice",
+      "key": "invoice",
+      "file": "invoice",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "It is a nice day.",
+      "key": "it is a nice day.",
+      "file": "it-is-a-nice-day",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "It is Ana Ruiz. R-U-I-Z.",
+      "key": "it is ana ruiz. r-u-i-z.",
+      "file": "it-is-ana-ruiz-r-u-i-z",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "It is four hundred dollars, including materials.",
+      "key": "it is four hundred dollars, including materials.",
+      "file": "it-is-four-hundred-dollars-including-materials",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "It is four seven two.",
+      "key": "it is four seven two.",
+      "file": "it-is-four-seven-two",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "It is on.",
+      "key": "it is on.",
+      "file": "it-is-on",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "It was really nice meeting you.",
+      "key": "it was really nice meeting you.",
+      "file": "it-was-really-nice-meeting-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "I've gotta go.",
+      "key": "i've gotta go.",
+      "file": "ive-gotta-go",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "job",
+      "key": "job",
+      "file": "job",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Joe",
+      "key": "joe",
+      "file": "joe",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Joe drove home slowly.",
+      "key": "joe drove home slowly.",
+      "file": "joe-drove-home-slowly",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "join",
+      "key": "join",
+      "file": "join",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "joined",
+      "key": "joined",
+      "file": "joined",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "June",
+      "key": "june",
+      "file": "june",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Kate",
+      "key": "kate",
+      "file": "kate",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Kate made a great cake.",
+      "key": "kate made a great cake.",
+      "file": "kate-made-a-great-cake",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "key",
+      "key": "key",
+      "file": "key",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "kick",
+      "key": "kick",
+      "file": "kick",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "kit",
+      "key": "kit",
+      "file": "kit",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "kite",
+      "key": "kite",
+      "file": "kite",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "ladder",
+      "key": "ladder",
+      "file": "ladder",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "laptop",
+      "key": "laptop",
+      "file": "laptop",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "leaf",
+      "key": "leaf",
+      "file": "leaf",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "leave",
+      "key": "leave",
+      "file": "leave",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Lemme get it for you.",
+      "key": "lemme get it for you.",
+      "file": "lemme-get-it-for-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "let me",
+      "key": "let me",
+      "file": "let-me",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Let me check it first.",
+      "key": "let me check it first.",
+      "file": "let-me-check-it-first",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Let me find your file. One moment.",
+      "key": "let me find your file. one moment.",
+      "file": "let-me-find-your-file-one-moment",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Let me get it for you.",
+      "key": "let me get it for you.",
+      "file": "let-me-get-it-for-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Let's go.",
+      "key": "let's go.",
+      "file": "lets-go",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Let's have a good time.",
+      "key": "let's have a good time.",
+      "file": "lets-have-a-good-time",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Let's work on it together.",
+      "key": "let's work on it together.",
+      "file": "lets-work-on-it-together",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "like",
+      "key": "like",
+      "file": "like",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "list",
+      "key": "list",
+      "file": "list",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "live",
+      "key": "live",
+      "file": "live",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "lock",
+      "key": "lock",
+      "file": "lock",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "log",
+      "key": "log",
+      "file": "log",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "long",
+      "key": "long",
+      "file": "long",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "look",
+      "key": "look",
+      "file": "look",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Luke",
+      "key": "luke",
+      "file": "luke",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "machine",
+      "key": "machine",
+      "file": "machine",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "mad",
+      "key": "mad",
+      "file": "mad",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "made",
+      "key": "made",
+      "file": "made",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "make",
+      "key": "make",
+      "file": "make",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "man",
+      "key": "man",
+      "file": "man",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "manage",
+      "key": "manage",
+      "file": "manage",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "managed",
+      "key": "managed",
+      "file": "managed",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "map",
+      "key": "map",
+      "file": "map",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "market",
+      "key": "market",
+      "file": "market",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "mat",
+      "key": "mat",
+      "file": "mat",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "math",
+      "key": "math",
+      "file": "math",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "May I have the order number, please?",
+      "key": "may i have the order number, please?",
+      "file": "may-i-have-the-order-number-please",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "method",
+      "key": "method",
+      "file": "method",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "microphone",
+      "key": "microphone",
+      "file": "microphone",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "mirror",
+      "key": "mirror",
+      "file": "mirror",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Monday",
+      "key": "monday",
+      "file": "monday",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "moon",
+      "key": "moon",
+      "file": "moon",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "moose",
+      "key": "moose",
+      "file": "moose",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "more",
+      "key": "more",
+      "file": "more",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "morning",
+      "key": "morning",
+      "file": "morning",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "mother",
+      "key": "mother",
+      "file": "mother",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "mouse",
+      "key": "mouse",
+      "file": "mouse",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "mouth",
+      "key": "mouth",
+      "file": "mouth",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "much",
+      "key": "much",
+      "file": "much",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "must",
+      "key": "must",
+      "file": "must",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "my",
+      "key": "my",
+      "file": "my",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "My accent is my identity. My clarity is my opportunity.",
+      "key": "my accent is my identity. my clarity is my opportunity.",
+      "file": "my-accent-is-my-identity-my-clarity-is-my-opportunity",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "My clarity is my opportunity.",
+      "key": "my clarity is my opportunity.",
+      "file": "my-clarity-is-my-opportunity",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "My computer is at work.",
+      "key": "my computer is at work.",
+      "file": "my-computer-is-at-work",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "My time is available.",
+      "key": "my time is available.",
+      "file": "my-time-is-available",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "name",
+      "key": "name",
+      "file": "name",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Natural speech helps you connect and sound confident.",
+      "key": "natural speech helps you connect and sound confident.",
+      "file": "natural-speech-helps-you-connect-and-sound-confident",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "near",
+      "key": "near",
+      "file": "near",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "needed",
+      "key": "needed",
+      "file": "needed",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "No problem at all.",
+      "key": "no problem at all.",
+      "file": "no-problem-at-all",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "not",
+      "key": "not",
+      "file": "not",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "note",
+      "key": "note",
+      "file": "note",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "now",
+      "key": "now",
+      "file": "now",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Now I can pronounce words like invoice, world and checked.",
+      "key": "now i can pronounce words like invoice, world and checked.",
+      "file": "now-i-can-pronounce-words-like-invoice-world-and-checked",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Now log in with your email.",
+      "key": "now log in with your email.",
+      "file": "now-log-in-with-your-email",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "number",
+      "key": "number",
+      "file": "number",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "nurse",
+      "key": "nurse",
+      "file": "nurse",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Of course. Are you asking about the online option?",
+      "key": "of course. are you asking about the online option?",
+      "file": "of-course-are-you-asking-about-the-online-option",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Of course. First, turn on your laptop.",
+      "key": "of course. first, turn on your laptop.",
+      "file": "of-course-first-turn-on-your-laptop",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Of course. May I have your name, please?",
+      "key": "of course. may i have your name, please?",
+      "file": "of-course-may-i-have-your-name-please",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Of course. Which day would you like to choose?",
+      "key": "of course. which day would you like to choose?",
+      "file": "of-course-which-day-would-you-like-to-choose",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "offer",
+      "key": "offer",
+      "file": "offer",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "office",
+      "key": "office",
+      "file": "office",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "One moment, please. I will transfer you.",
+      "key": "one moment, please. i will transfer you.",
+      "file": "one-moment-please-i-will-transfer-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "open",
+      "key": "open",
+      "file": "open",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "opportunity",
+      "key": "opportunity",
+      "file": "opportunity",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "option",
+      "key": "option",
+      "file": "option",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "order",
+      "key": "order",
+      "file": "order",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "pan",
+      "key": "pan",
+      "file": "pan",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "paper",
+      "key": "paper",
+      "file": "paper",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "park",
+      "key": "park",
+      "file": "park",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "pat",
+      "key": "pat",
+      "file": "pat",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "pen",
+      "key": "pen",
+      "file": "pen",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "pencil",
+      "key": "pencil",
+      "file": "pencil",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "people",
+      "key": "people",
+      "file": "people",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Perfect. Thank you.",
+      "key": "perfect. thank you.",
+      "file": "perfect-thank-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Perfect, thank you for your help.",
+      "key": "perfect, thank you for your help.",
+      "file": "perfect-thank-you-for-your-help",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "phone",
+      "key": "phone",
+      "file": "phone",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "photo",
+      "key": "photo",
+      "file": "photo",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "pin",
+      "key": "pin",
+      "file": "pin",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "pine",
+      "key": "pine",
+      "file": "pine",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "plan",
+      "key": "plan",
+      "file": "plan",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "played",
+      "key": "played",
+      "file": "played",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Please check the account.",
+      "key": "please check the account.",
+      "file": "please-check-the-account",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Please email the update today.",
+      "key": "please email the update today.",
+      "file": "please-email-the-update-today",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Please send the invoice.",
+      "key": "please send the invoice.",
+      "file": "please-send-the-invoice",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Please send the invoice today.",
+      "key": "please send the invoice today.",
+      "file": "please-send-the-invoice-today",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Please send the report today.",
+      "key": "please send the report today.",
+      "file": "please-send-the-report-today",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Please sit down.",
+      "key": "please sit down.",
+      "file": "please-sit-down",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Please turn on the camera.",
+      "key": "please turn on the camera.",
+      "file": "please-turn-on-the-camera",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Please verify the document.",
+      "key": "please verify the document.",
+      "file": "please-verify-the-document",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "pocket",
+      "key": "pocket",
+      "file": "pocket",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "police",
+      "key": "police",
+      "file": "police",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "pool",
+      "key": "pool",
+      "file": "pool",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "price",
+      "key": "price",
+      "file": "price",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "problem",
+      "key": "problem",
+      "file": "problem",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "professional",
+      "key": "professional",
+      "file": "professional",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "professional communication",
+      "key": "professional communication",
+      "file": "professional-communication",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "project",
+      "key": "project",
+      "file": "project",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "pull",
+      "key": "pull",
+      "file": "pull",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "rain",
+      "key": "rain",
+      "file": "rain",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "ran",
+      "key": "ran",
+      "file": "ran",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Really?",
+      "key": "really?",
+      "file": "really",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "recording",
+      "key": "recording",
+      "file": "recording",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "red",
+      "key": "red",
+      "file": "red",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "remote",
+      "key": "remote",
+      "file": "remote",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "report",
+      "key": "report",
+      "file": "report",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "result",
+      "key": "result",
+      "file": "result",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "results",
+      "key": "results",
+      "file": "results",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "review",
+      "key": "review",
+      "file": "review",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "right",
+      "key": "right",
+      "file": "right",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "room",
+      "key": "room",
+      "file": "room",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "school",
+      "key": "school",
+      "file": "school",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "seat",
+      "key": "seat",
+      "file": "seat",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "see",
+      "key": "see",
+      "file": "see",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "send",
+      "key": "send",
+      "file": "send",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "send it",
+      "key": "send it",
+      "file": "send-it",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "service",
+      "key": "service",
+      "file": "service",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "shape",
+      "key": "shape",
+      "file": "shape",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "share",
+      "key": "share",
+      "file": "share",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "she",
+      "key": "she",
+      "file": "she",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "She is from New York.",
+      "key": "she is from new york.",
+      "file": "she-is-from-new-york",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "She went to work.",
+      "key": "she went to work.",
+      "file": "she-went-to-work",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "sheep",
+      "key": "sheep",
+      "file": "sheep",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "shift",
+      "key": "shift",
+      "file": "shift",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "ship",
+      "key": "ship",
+      "file": "ship",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "shoe",
+      "key": "shoe",
+      "file": "shoe",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "shoes",
+      "key": "shoes",
+      "file": "shoes",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "short",
+      "key": "short",
+      "file": "short",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "sign",
+      "key": "sign",
+      "file": "sign",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "sing",
+      "key": "sing",
+      "file": "sing",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "sink",
+      "key": "sink",
+      "file": "sink",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "sip",
+      "key": "sip",
+      "file": "sip",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "sit",
+      "key": "sit",
+      "file": "sit",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "slowly",
+      "key": "slowly",
+      "file": "slowly",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "sofa",
+      "key": "sofa",
+      "file": "sofa",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Sorry for the delay.",
+      "key": "sorry for the delay.",
+      "file": "sorry-for-the-delay",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "space",
+      "key": "space",
+      "file": "space",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "speak",
+      "key": "speak",
+      "file": "speak",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "star",
+      "key": "star",
+      "file": "star",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "start",
+      "key": "start",
+      "file": "start",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "stop",
+      "key": "stop",
+      "file": "stop",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "student",
+      "key": "student",
+      "file": "student",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Students use blue notebooks at school.",
+      "key": "students use blue notebooks at school.",
+      "file": "students-use-blue-notebooks-at-school",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "sun",
+      "key": "sun",
+      "file": "sun",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "supervisor",
+      "key": "supervisor",
+      "file": "supervisor",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "support",
+      "key": "support",
+      "file": "support",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "table",
+      "key": "table",
+      "file": "table",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "task",
+      "key": "task",
+      "file": "task",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "teacher",
+      "key": "teacher",
+      "file": "teacher",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "team",
+      "key": "team",
+      "file": "team",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "teeth",
+      "key": "teeth",
+      "file": "teeth",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "ten",
+      "key": "ten",
+      "file": "ten",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "thank",
+      "key": "thank",
+      "file": "thank",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Thank you.",
+      "key": "thank you.",
+      "file": "thank-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Thank you for calling. Have a good day.",
+      "key": "thank you for calling. have a good day.",
+      "file": "thank-you-for-calling-have-a-good-day",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Thank you for calling. How can I help you today?",
+      "key": "thank you for calling. how can i help you today?",
+      "file": "thank-you-for-calling-how-can-i-help-you-today",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Thank you for calling. This is Carlos. How may I assist you?",
+      "key": "thank you for calling. this is carlos. how may i assist you?",
+      "file": "thank-you-for-calling-this-is-carlos-how-may-i-assist-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Thank you for calling. This is Diego speaking.",
+      "key": "thank you for calling. this is diego speaking.",
+      "file": "thank-you-for-calling-this-is-diego-speaking",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Thank you for calling, this is Luis. How may I help you?",
+      "key": "thank you for calling, this is luis. how may i help you?",
+      "file": "thank-you-for-calling-this-is-luis-how-may-i-help-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Thank you for the information.",
+      "key": "thank you for the information.",
+      "file": "thank-you-for-the-information",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Thank you for verifying that.",
+      "key": "thank you for verifying that.",
+      "file": "thank-you-for-verifying-that",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Thank you for your help.",
+      "key": "thank you for your help.",
+      "file": "thank-you-for-your-help",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Thank you for your help. Have a good day.",
+      "key": "thank you for your help. have a good day.",
+      "file": "thank-you-for-your-help-have-a-good-day",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Thank you. I will send a new password.",
+      "key": "thank you. i will send a new password.",
+      "file": "thank-you-i-will-send-a-new-password",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Thank you. I will wait.",
+      "key": "thank you. i will wait.",
+      "file": "thank-you-i-will-wait",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Thank you. Let me check that for you.",
+      "key": "thank you. let me check that for you.",
+      "file": "thank-you-let-me-check-that-for-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Thank you so much.",
+      "key": "thank you so much.",
+      "file": "thank-you-so-much",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Thank you very much.",
+      "key": "thank you very much.",
+      "file": "thank-you-very-much",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Thank you. Your package arrives on Tuesday.",
+      "key": "thank you. your package arrives on tuesday.",
+      "file": "thank-you-your-package-arrives-on-tuesday",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "that",
+      "key": "that",
+      "file": "that",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "That is a good option.",
+      "key": "that is a good option.",
+      "file": "that-is-a-good-option",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "That is a good result.",
+      "key": "that is a good result.",
+      "file": "that-is-a-good-result",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "That sounds fine.",
+      "key": "that sounds fine.",
+      "file": "that-sounds-fine",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "That sounds great.",
+      "key": "that sounds great.",
+      "file": "that-sounds-great",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "That was amazing.",
+      "key": "that was amazing.",
+      "file": "that-was-amazing",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "That works.",
+      "key": "that works.",
+      "file": "that-works",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "That's a great idea.",
+      "key": "that's a great idea.",
+      "file": "thats-a-great-idea",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "The bus comes on Sunday.",
+      "key": "the bus comes on sunday.",
+      "file": "the-bus-comes-on-sunday",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "The client signed the invoice.",
+      "key": "the client signed the invoice.",
+      "file": "the-client-signed-the-invoice",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "the content",
+      "key": "the content",
+      "file": "the-content",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "The customer needs an answer.",
+      "key": "the customer needs an answer.",
+      "file": "the-customer-needs-an-answer",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "The customer needs support.",
+      "key": "the customer needs support.",
+      "file": "the-customer-needs-support",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "the desert",
+      "key": "the desert",
+      "file": "the-desert",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "The review is due in June.",
+      "key": "the review is due in june.",
+      "file": "the-review-is-due-in-june",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "The virtual assistant is available.",
+      "key": "the virtual assistant is available.",
+      "file": "the-virtual-assistant-is-available",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "The world needs better support.",
+      "key": "the world needs better support.",
+      "file": "the-world-needs-better-support",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "There is. I will finish the change now.",
+      "key": "there is. i will finish the change now.",
+      "file": "there-is-i-will-finish-the-change-now",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "they",
+      "key": "they",
+      "file": "they",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "They go to Spain.",
+      "key": "they go to spain.",
+      "file": "they-go-to-spain",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "They live in Spain.",
+      "key": "they live in spain.",
+      "file": "they-live-in-spain",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "They wanted more options.",
+      "key": "they wanted more options.",
+      "file": "they-wanted-more-options",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "thin",
+      "key": "thin",
+      "file": "thin",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "think",
+      "key": "think",
+      "file": "think",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "third",
+      "key": "third",
+      "file": "third",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "thirteen",
+      "key": "thirteen",
+      "file": "thirteen",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "thirtieth",
+      "key": "thirtieth",
+      "file": "thirtieth",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "this",
+      "key": "this",
+      "file": "this",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "This is it.",
+      "key": "this is it.",
+      "file": "this-is-it",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "This is my first recording.",
+      "key": "this is my first recording.",
+      "file": "this-is-my-first-recording",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "This is very important.",
+      "key": "this is very important.",
+      "file": "this-is-very-important",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "those",
+      "key": "those",
+      "file": "those",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "three",
+      "key": "three",
+      "file": "three",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "thumb",
+      "key": "thumb",
+      "file": "thumb",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Thursday, if there is space.",
+      "key": "thursday, if there is space.",
+      "file": "thursday-if-there-is-space",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "ticker",
+      "key": "ticker",
+      "file": "ticker",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "time",
+      "key": "time",
+      "file": "time",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "tin",
+      "key": "tin",
+      "file": "tin",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "to address",
+      "key": "to address",
+      "file": "to-address",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "to object",
+      "key": "to object",
+      "file": "to-object",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "to present",
+      "key": "to present",
+      "file": "to-present",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "to record",
+      "key": "to record",
+      "file": "to-record",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "today",
+      "key": "today",
+      "file": "today",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Tom got a hot dog.",
+      "key": "tom got a hot dog.",
+      "file": "tom-got-a-hot-dog",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "tomato",
+      "key": "tomato",
+      "file": "tomato",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "tomb",
+      "key": "tomb",
+      "file": "tomb",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "tomorrow",
+      "key": "tomorrow",
+      "file": "tomorrow",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "tongue",
+      "key": "tongue",
+      "file": "tongue",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "top",
+      "key": "top",
+      "file": "top",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "toy",
+      "key": "toy",
+      "file": "toy",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "transfer",
+      "key": "transfer",
+      "file": "transfer",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "tree",
+      "key": "tree",
+      "file": "tree",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "trees",
+      "key": "trees",
+      "file": "trees",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "tub",
+      "key": "tub",
+      "file": "tub",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "tube",
+      "key": "tube",
+      "file": "tube",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "turn it on",
+      "key": "turn it on",
+      "file": "turn-it-on",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "turn on",
+      "key": "turn on",
+      "file": "turn-on",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "turn on → tur‿non",
+      "key": "turn on → tur‿non",
+      "file": "turn-on-tur-non",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "Twelve weeks ago, my English sounded different.",
+      "key": "twelve weeks ago, my english sounded different.",
+      "file": "twelve-weeks-ago-my-english-sounded-different",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "umbrella",
+      "key": "umbrella",
+      "file": "umbrella",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "understand",
+      "key": "understand",
+      "file": "understand",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "up",
+      "key": "up",
+      "file": "up",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "update",
+      "key": "update",
+      "file": "update",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "use",
+      "key": "use",
+      "file": "use",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "usual",
+      "key": "usual",
+      "file": "usual",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "van",
+      "key": "van",
+      "file": "van",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "verify",
+      "key": "verify",
+      "file": "verify",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "verifying",
+      "key": "verifying",
+      "file": "verifying",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "very",
+      "key": "very",
+      "file": "very",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "vibration",
+      "key": "vibration",
+      "file": "vibration",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "virtual",
+      "key": "virtual",
+      "file": "virtual",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "virtual assistant",
+      "key": "virtual assistant",
+      "file": "virtual-assistant",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "vision",
+      "key": "vision",
+      "file": "vision",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "voice",
+      "key": "voice",
+      "file": "voice",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "vote",
+      "key": "vote",
+      "file": "vote",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "wait",
+      "key": "wait",
+      "file": "wait",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "waiter",
+      "key": "waiter",
+      "file": "waiter",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "walked",
+      "key": "walked",
+      "file": "walked",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "want to",
+      "key": "want to",
+      "file": "want-to",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "wanted",
+      "key": "wanted",
+      "file": "wanted",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "wash",
+      "key": "wash",
+      "file": "wash",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "watch",
+      "key": "watch",
+      "file": "watch",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "watched",
+      "key": "watched",
+      "file": "watched",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "water",
+      "key": "water",
+      "file": "water",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Water, better, coffee.",
+      "key": "water, better, coffee.",
+      "file": "water-better-coffee",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "We are good friends.",
+      "key": "we are good friends.",
+      "file": "we-are-good-friends",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "We can make the change today.",
+      "key": "we can make the change today.",
+      "file": "we-can-make-the-change-today",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "We live in Honduras.",
+      "key": "we live in honduras.",
+      "file": "we-live-in-honduras",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "We present the results on Monday.",
+      "key": "we present the results on monday.",
+      "file": "we-present-the-results-on-monday",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "We see three green trees.",
+      "key": "we see three green trees.",
+      "file": "we-see-three-green-trees",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "What time is it?",
+      "key": "what time is it?",
+      "file": "what-time-is-it",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Where do you live?",
+      "key": "where do you live?",
+      "file": "where-do-you-live",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "word",
+      "key": "word",
+      "file": "word",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "work",
+      "key": "work",
+      "file": "work",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "work on",
+      "key": "work on",
+      "file": "work-on",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "works",
+      "key": "works",
+      "file": "works",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "world",
+      "key": "world",
+      "file": "world",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "World Connect Academy",
+      "key": "world connect academy",
+      "file": "world-connect-academy",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "World Connect Academy, this is Sofía. How may I help you?",
+      "key": "world connect academy, this is sofía. how may i help you?",
+      "file": "world-connect-academy-this-is-sofia-how-may-i-help-you",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "write",
+      "key": "write",
+      "file": "write",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "year",
+      "key": "year",
+      "file": "year",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "yes",
+      "key": "yes",
+      "file": "yes",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Yes, it is ana at mail dot com.",
+      "key": "yes, it is ana at mail dot com.",
+      "file": "yes-it-is-ana-at-mail-dot-com",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-BrianMultilingualNeural",
+        "gb": "en-GB-ThomasNeural"
+      }
+    },
+    {
+      "text": "Yes, it is [tu nombre].",
+      "key": "yes, it is [tu nombre].",
+      "file": "yes-it-is-tu-nombre",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "Yes, the online one.",
+      "key": "yes, the online one.",
+      "file": "yes-the-online-one",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "You did a great job.",
+      "key": "you did a great job.",
+      "file": "you-did-a-great-job",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "Your next payment is due on the thirtieth.",
+      "key": "your next payment is due on the thirtieth.",
+      "file": "your-next-payment-is-due-on-the-thirtieth",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "You're coming, right?",
+      "key": "you're coming, right?",
+      "file": "youre-coming-right",
+      "role": "sentence",
+      "voice": {
+        "us": "en-US-EmmaMultilingualNeural",
+        "gb": "en-GB-LibbyNeural"
+      }
+    },
+    {
+      "text": "zero",
+      "key": "zero",
+      "file": "zero",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    },
+    {
+      "text": "zip",
+      "key": "zip",
+      "file": "zip",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AvaMultilingualNeural",
+        "gb": "en-GB-SoniaNeural"
+      }
+    },
+    {
+      "text": "zoo",
+      "key": "zoo",
+      "file": "zoo",
+      "role": "word",
+      "voice": {
+        "us": "en-US-AndrewMultilingualNeural",
+        "gb": "en-GB-RyanNeural"
+      }
+    }
+  ]
+}
