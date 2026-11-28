@@ -25,7 +25,3 @@ dist-ssr
 *.sw?
 .vercel
 
-# Large media assets (built into dist/ on deploy)
-public/audio/
-public/img/
-public/brand/
