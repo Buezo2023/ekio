@@ -4,12 +4,7 @@ import {
   BookOpen,
   Check,
   ChevronRight,
-  Ear,
-  Eye,
   Flame,
-  Hammer,
-  KeyRound,
-  Link2,
   Lock,
   Mic,
   ShieldCheck,
@@ -21,17 +16,18 @@ import {
 } from 'lucide-react';
 import type { Route } from '../types';
 import { useApp } from '../context/AppContext';
-import { BOOK, CONSENT, METHOD, ROUTES, WELCOME } from '../data/book';
+import { BOOK, CONSENT, ROUTES } from '../data/book';
 import { UNITS } from '../data/curriculum';
 import { DEMO_ACCESS_CODE, accessCodeConfusion, formatAccessCode, isValidAccessCode } from '../lib/access';
 import { looksLikeAdminCode, verifyAdminCode } from '../lib/admin';
 import { Badge, Button, Card, Logo } from '../components/ui';
-import { BrandImagotipo, BrandSymbol, Conny } from '../components/brand';
+import { Conny } from '../components/brand';
 import { DiagnosticForm } from '../components/DiagnosticForm';
 import { PrivacyModal } from '../components/Privacy';
 import { EmailAuthStep } from '../components/EmailAuthStep';
 import { supabase } from '../lib/supabase';
 import { loadEkioProgress, redeemEkioCode } from '../lib/wcahub';
+import { Landing } from './Landing';
 
 type Step = 'welcome' | 'access' | 'route' | 'consent' | 'diagnostic' | 'result';
 
@@ -50,8 +46,6 @@ const GOALS = [
   { value: 150, label: 'Enfoque', hint: '15 min al día' },
   { value: 250, label: 'Intenso', hint: '25 min al día' },
 ];
-
-const METHOD_ICONS = { hear: Ear, see: Eye, build: Hammer, connect: Link2, prove: Mic };
 
 /** Ask the browser not to evict our storage (progress + recordings) under pressure. Called from a user gesture. */
 function requestPersistentStorage() {
@@ -156,6 +150,19 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
 
   const onAuthenticated = useCallback((user: { id: string } | null) => setAccountId(user?.id ?? null), []);
 
+  if (step === 'welcome') {
+    return (
+      <>
+        <Landing
+          onAccess={() => setStep('access')}
+          onAdmin={() => { setAdminAccess(true); setCode(''); setCodeError(null); setStep('access'); }}
+          onPrivacy={() => setPrivacyOpen(true)}
+        />
+        <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+      </>
+    );
+  }
+
   return (
     <div className="onboarding">
       <header className="onboarding__head">
@@ -172,61 +179,8 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
             </li>
           ))}
         </ol>
-        <span className="onboarding__privacy"><Lock size={13} aria-hidden="true" /> Todo se guarda en tu dispositivo</span>
+        <span className="onboarding__privacy"><Lock size={13} aria-hidden="true" /> Tus grabaciones quedan en tu dispositivo</span>
       </header>
-
-      {step === 'welcome' && (
-        <main className="onboarding__main onboarding__main--welcome">
-          <div className="welcome-copy">
-            <div className="eyebrow welcome-kicker">Educación · Bilingüe · Global</div>
-            <h1 className="filete">
-              Tu voz se puede<br />
-              <em>entrenar.</em>
-            </h1>
-            <p className="welcome-lead">{WELCOME.paragraphs[0]}</p>
-            <div className="welcome-method" aria-label="Método ekio Clear Voice">
-              {METHOD.map((item) => {
-                const Icon = METHOD_ICONS[item.id];
-                return (
-                  <div key={item.id} className="welcome-method__step">
-                    <Icon size={16} aria-hidden="true" />
-                    <strong lang="en">{item.en}</strong>
-                    <span>{item.es}</span>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="welcome-facts">
-              <div><strong>12</strong><span>unidades del libro</span></div>
-              <div><strong>44</strong><span>sonidos del póster</span></div>
-              <div><strong>4</strong><span>juegos</span></div>
-            </div>
-            <div className="welcome-actions">
-              <Button variant="primary" size="lg" iconRight={<ArrowRight size={17} />} onClick={() => setStep('access')}>
-                Activar mi acceso
-              </Button>
-              <span className="welcome-actions__note"><KeyRound size={14} aria-hidden="true" /> Matrícula de Phonics WCA o código de acceso</span>
-            </div>
-            <button type="button" className="text-link" onClick={() => { setAdminAccess(true); setCode(''); setCodeError(null); setStep('access'); }}>
-              <ShieldCheck size={14} aria-hidden="true" /> Acceso de administrador
-            </button>
-          </div>
-
-          <div className="welcome-cover on-blue">
-            <BrandSymbol className="welcome-cover__symbol" />
-            <div className="welcome-cover__logo">
-              <BrandImagotipo surface="blue" />
-            </div>
-            <div className="welcome-cover__program">
-              <span className="eyebrow">{BOOK.program}</span>
-              <strong>{'12\u00a0semanas · 12\u00a0unidades · 12\u00a0insignias'}</strong>
-              <span className="welcome-cover__rule" aria-hidden="true" />
-              <p>{BOOK.tagline}</p>
-            </div>
-            <Conny pose="wave" className="welcome-cover__conny" />
-          </div>
-        </main>
-      )}
 
       {step === 'access' && (
         <main className="onboarding__main onboarding__main--split">
@@ -492,7 +446,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
             <h2>{name.trim() || 'Estudiante'}</h2>
             <p>{ROUTES.find((item) => item.id === route)?.meaning}</p>
             <div className="onboard-result-card__facts">
-              <span><Check size={14} aria-hidden="true" /> Código {formatAccessCode(code) || state.profile.accessCode}</span>
+              <span><Check size={14} aria-hidden="true" /> Acceso verificado</span>
               {cohort && <span><Check size={14} aria-hidden="true" /> Cohorte {cohort}</span>}
             </div>
             <div className="onboard-result-card__next">
@@ -504,7 +458,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
       )}
 
       <footer className="onboarding__foot">
-        <span><Lock size={12} aria-hidden="true" /> Sin cuentas. Tu progreso y tus grabaciones se guardan en este navegador.</span>
+        <span><Lock size={12} aria-hidden="true" /> Tus grabaciones se guardan en este navegador.</span>
         <button type="button" className="text-link onboarding__foot-privacy" onClick={() => setPrivacyOpen(true)}>Privacidad</button>
         <span className="onboarding__foot-brand">{BOOK.institution}</span>
       </footer>
