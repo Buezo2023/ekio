@@ -8,6 +8,7 @@ import { adminCheckAvailable, isAdmin, keepDeviceRole, verifyAdminCode } from '.
 import { localDayKey } from '../lib/utils';
 import { Badge, Button, Modal, Segmented, Toggle } from './ui';
 import { PrivacyContent } from './Privacy';
+import { SupabaseAuth } from './SupabaseAuth';
 
 const GOALS = [50, 100, 150, 250];
 
@@ -298,6 +299,8 @@ export function SettingsModal({ open, onClose, onOpenAdmin }: { open: boolean; o
             )}
           </section>
         )}
+
+        <SupabaseAuth />
 
         <section className="settings__section">
           <div className="settings__head">

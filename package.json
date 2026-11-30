@@ -19,6 +19,7 @@
     "admin:code": "node --import ./tests/register.mjs scripts/make-admin-code.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "lucide-react": "^1.66.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
