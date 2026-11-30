@@ -257,6 +257,75 @@
   color: var(--coral);
 }
 
+/* Premium access layer ------------------------------------------------ */
+.auth-step {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid rgba(21, 82, 102, 0.16);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.auth-step__intro,
+.auth-step--verified {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.auth-step__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.auth-step strong,
+.auth-step small {
+  display: block;
+}
+
+.auth-step strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.auth-step small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.auth-step__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.auth-step__message,
+.auth-step__locked {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.auth-step__locked {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(21, 82, 102, 0.06);
+}
+
 /* Welcome visual --------------------------------------------------- */
 
 .welcome-visual {

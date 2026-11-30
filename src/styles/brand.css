@@ -620,6 +620,76 @@
   isolation: isolate;
 }
 
+/* Editorial premium landing: quiet luxury, deep ink, precise gold. */
+.onboarding {
+  background:
+    linear-gradient(115deg, rgba(255,255,255,.3), transparent 42%),
+    radial-gradient(900px 600px at 88% 5%, rgba(196, 153, 61, .16), transparent 60%),
+    var(--paper);
+}
+
+.onboarding__head {
+  border-bottom-color: rgba(21, 82, 102, .18);
+}
+
+.welcome-kicker {
+  color: var(--wca-blue);
+  letter-spacing: .22em;
+}
+
+.welcome-copy h1 {
+  max-width: 700px;
+  font-size: clamp(54px, 7.3vw, 104px);
+  font-weight: 560;
+  letter-spacing: -.065em;
+}
+
+.welcome-copy h1 em {
+  color: var(--wca-blue);
+  font-style: italic;
+}
+
+.welcome-lead {
+  max-width: 510px;
+  font-size: 16px;
+}
+
+.welcome-cover {
+  min-height: clamp(500px, 68vh, 680px);
+  border: 1px solid rgba(248, 248, 248, .18);
+  border-radius: 4px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.05), transparent 46%),
+    var(--wca-blue);
+  box-shadow: 24px 24px 0 rgba(21, 82, 102, .07), 0 30px 80px -44px rgba(21,82,102,.7);
+}
+
+.welcome-cover::before {
+  content: 'EDITION 01 / CLEAR VOICE';
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  z-index: 2;
+  color: rgba(248,248,248,.58);
+  font-size: 9px;
+  letter-spacing: .2em;
+}
+
+.welcome-cover__program strong {
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 540;
+  letter-spacing: -.025em;
+}
+
+.welcome-cover__conny {
+  height: clamp(210px, 30vh, 300px);
+  opacity: .38;
+}
+
+.welcome-actions .btn--lime {
+  box-shadow: 4px 4px 0 var(--wca-blue), 0 16px 26px -18px rgba(21,82,102,.8);
+}
+
 .welcome-cover__symbol {
   top: -26px;
   right: -86px;

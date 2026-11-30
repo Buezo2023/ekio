@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -29,6 +29,8 @@ import { Badge, Button, Card, Logo } from '../components/ui';
 import { BrandImagotipo, BrandSymbol, Conny } from '../components/brand';
 import { DiagnosticForm } from '../components/DiagnosticForm';
 import { PrivacyModal } from '../components/Privacy';
+import { EmailAuthStep } from '../components/EmailAuthStep';
+import { supabase } from '../lib/supabase';
 
 type Step = 'welcome' | 'access' | 'route' | 'consent' | 'diagnostic' | 'result';
 
@@ -75,6 +77,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [adminAccess, setAdminAccess] = useState(false);
   const [checkingAdmin, setCheckingAdmin] = useState(false);
+  const [emailAuthenticated, setEmailAuthenticated] = useState(!supabase);
 
   const stepIndex = STEPS.findIndex((item) => item.id === step);
   const codeValid = useMemo(() => isValidAccessCode(code), [code]);
@@ -126,6 +129,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
   };
 
   const codeHint = codeValid ? null : codeError ?? codeConfusion;
+  const onAuthenticated = useCallback(() => setEmailAuthenticated(true), []);
 
   return (
     <div className="onboarding">
@@ -204,9 +208,9 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
           <div className="onboard-copy">
             <div className="eyebrow">{adminAccess ? 'Administración · este dispositivo' : 'Licencia y acceso del estudiante · p. 2'}</div>
             <h1>{adminAccess ? <>Entra al panel <em>de administración.</em></> : <>Activa tu acceso <em>de estudiante.</em></>}</h1>
-            <p>{adminAccess
-              ? 'Introduce tu código de administrador. El panel se guarda solo en este navegador; no es una cuenta ni protege datos en un servidor.'
-              : 'Copia el código de acceso que escribiste en la tabla de la página 2 de tu libro. Con él entras a tu cohorte, la biblioteca de audio y el Voice Lab.'}</p>
+             <p>{adminAccess
+               ? 'Introduce tu código de administrador. El panel se guarda solo en este navegador; no es una cuenta ni protege datos en un servidor.'
+               : 'Crea tu cuenta con tu correo y después confirma el código de la página 2 de tu libro o el código que te entregó tu instructor.'}</p>
             <div className="onboard-quote">
               <BookOpen size={22} aria-hidden="true" />
               <p>{adminAccess ? 'No compartas tu código. Si lo pierdes, habrá que generar uno nuevo y volver a publicar la app.' : 'Este libro es para uso individual de aprendizaje. No compartas enlaces, códigos ni archivos de audio.'}</p>
@@ -220,7 +224,8 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
                 void submitAccess();
               }}
             >
-              <div className="field">
+              {!adminAccess && <EmailAuthStep onAuthenticated={onAuthenticated} />}
+              {adminAccess || emailAuthenticated ? <div className="field">
                 <label htmlFor="onboard-code">{adminAccess ? 'Código de administrador' : 'Código de acceso'}</label>
                 <input
                   id="onboard-code"
@@ -253,9 +258,11 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
                     ? codeError ?? 'Formato: ADM-XXXX-XXXX-XXXX. El código no se guarda en este dispositivo.'
                     : codeValid ? <><Check size={12} aria-hidden="true" /> Código válido</> : codeHint ?? 'Formato: WCA-XXXX-XXXX. Puedes escribirlo con o sin guiones.'}
                 </small>
-              </div>
+              </div> : (
+                <p className="auth-step__locked"><Lock size={14} aria-hidden="true" /> Confirma tu correo para desbloquear el código de acceso.</p>
+              )}
 
-              {!adminAccess && <div className="field">
+              {!adminAccess && emailAuthenticated && <div className="field">
                 <label htmlFor="onboard-name">Nombre del estudiante</label>
                 <input
                   id="onboard-name"
@@ -268,7 +275,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
                 />
               </div>}
 
-              {!adminAccess && <div className="field-row">
+              {!adminAccess && emailAuthenticated && <div className="field-row">
                 <div className="field">
                   <label htmlFor="onboard-cohort">Cohorte</label>
                   <input id="onboard-cohort" className="input" value={cohort} onChange={(event) => setCohort(event.target.value)} placeholder="Ej. 2026-A" maxLength={24} autoComplete="off" />
@@ -281,7 +288,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
 
               <div className="onboard-actions">
                 <button type="button" className="text-link" onClick={() => { setCode(''); setCodeError(null); setAdminAccess(false); setStep('welcome'); }}>Volver</button>
-                <Button type="submit" variant="lime" size="lg" iconRight={<ArrowRight size={17} />} disabled={!code.trim() || checkingAdmin}>
+                <Button type="submit" variant="lime" size="lg" iconRight={<ArrowRight size={17} />} disabled={!code.trim() || checkingAdmin || (!adminAccess && !emailAuthenticated)}>
                   {checkingAdmin ? 'Comprobando…' : adminAccess ? 'Entrar al panel' : 'Validar y continuar'}
                 </Button>
               </div>
