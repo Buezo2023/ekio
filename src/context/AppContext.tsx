@@ -7,6 +7,7 @@ import { useSpeech, type AudioSource, type SpeakOptions } from '../lib/speech';
 import { hasRecordingFor } from '../lib/audio-files';
 import { playCue } from '../lib/audio';
 import { clearVault } from '../lib/vault';
+import { syncEkioState } from '../lib/wcahub';
 
 export type ToastTone = 'success' | 'info' | 'achievement';
 
@@ -153,6 +154,32 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setState((current) => ({ ...current, freezes: current.freezes - misses, lastStudyDay: dayKeyFromOffset(-1) }));
     addToast(`Congelador usado: tu racha de ${streak} días sigue viva`, 'info');
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
+
+  // EKIO-WCA-01 · keep the local-first experience, but mirror the portable
+  // learning state to WCAHub once the account has redeemed an access code.
+  // Audio blobs stay in the private local vault; only progress metadata leaves
+  // the browser.
+  const remoteSyncTimer = useRef<number | null>(null);
+  useEffect(() => {
+    if (!state.profile.onboarded || !state.profile.accessCode) return;
+    if (remoteSyncTimer.current) window.clearTimeout(remoteSyncTimer.current);
+    remoteSyncTimer.current = window.setTimeout(() => {
+      void syncEkioState({
+        profile: state.profile,
+        xp: state.xp,
+        gems: state.gems,
+        streak: state.streak,
+        progress: state.units,
+        mastery: state.mastery,
+        quests: state.quests,
+        challenges: state.challenges,
+        voiceLab: state.voiceLab,
+      }).catch(() => undefined);
+    }, 1800);
+    return () => {
+      if (remoteSyncTimer.current) window.clearTimeout(remoteSyncTimer.current);
+    };
   }, [state]);
 
   // Celebrate quest claims exactly once, derived from the state transition.

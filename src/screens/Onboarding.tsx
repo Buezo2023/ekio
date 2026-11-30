@@ -31,6 +31,7 @@ import { DiagnosticForm } from '../components/DiagnosticForm';
 import { PrivacyModal } from '../components/Privacy';
 import { EmailAuthStep } from '../components/EmailAuthStep';
 import { supabase } from '../lib/supabase';
+import { redeemEkioCode } from '../lib/wcahub';
 
 type Step = 'welcome' | 'access' | 'route' | 'consent' | 'diagnostic' | 'result';
 
@@ -100,11 +101,24 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
       onFinish(true);
       return;
     }
-    if (!codeValid) {
+    if (!code.trim()) {
       setCodeError(
-        codeConfusion ??
-          'Ese código no es válido. Revisa la tabla “Licencia y acceso del estudiante” en la página 2 de tu libro.',
+        'Introduce el código de acceso de la página 2 de tu libro o el código que te entregó WCA.',
       );
+      return;
+    }
+    if (supabase) {
+      setCheckingAdmin(true);
+      try {
+        await redeemEkioCode(code);
+      } catch (error) {
+        setCheckingAdmin(false);
+        setCodeError(error instanceof Error ? error.message : 'No se pudo validar el código.');
+        return;
+      }
+      setCheckingAdmin(false);
+    } else if (!codeValid) {
+      setCodeError(codeConfusion ?? 'Ese código no es válido.');
       return;
     }
     setCode(formatAccessCode(code));
