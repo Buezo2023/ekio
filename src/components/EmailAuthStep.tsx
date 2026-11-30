@@ -4,7 +4,7 @@ import { ArrowRight, Check, Mail } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { Button } from './ui';
 
-export function EmailAuthStep({ onAuthenticated }: { onAuthenticated: (user: User) => void }) {
+export function EmailAuthStep({ onAuthenticated }: { onAuthenticated: (user: User | null) => void }) {
   const client = supabase;
   const [user, setUser] = useState<User | null>(null);
   const [email, setEmail] = useState('');
@@ -14,20 +14,12 @@ export function EmailAuthStep({ onAuthenticated }: { onAuthenticated: (user: Use
 
   useEffect(() => {
     if (!client) return;
-    void client.auth.getUser().then(({ data }) => {
-      if (data.user) {
-        setUser(data.user);
-        onAuthenticated(data.user);
-      }
-    });
     const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
-      if (session?.user) {
-        setUser(session.user);
-        onAuthenticated(session.user);
-      }
+      setUser(session?.user ?? null);
+      onAuthenticated(session?.user ?? null);
     });
     return () => listener.subscription.unsubscribe();
-  }, [onAuthenticated]);
+  }, [client, onAuthenticated]);
 
   if (!client) return null;
 
@@ -65,7 +57,7 @@ export function EmailAuthStep({ onAuthenticated }: { onAuthenticated: (user: Use
         <div className="auth-step__icon"><Mail size={16} aria-hidden="true" /></div>
         <div>
           <strong>Primero, crea tu cuenta</strong>
-          <small>Tu correo protege tu progreso y te permite continuar en otro dispositivo.</small>
+          <small>Usa tu cuenta de WCAHub para verificar tu matrícula o vincular un código.</small>
         </div>
       </div>
       <div className="field">

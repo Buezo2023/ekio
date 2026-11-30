@@ -302,6 +302,8 @@ export interface UserProfile {
   accent: Accent;
   route: Route;
   accessCode: string;
+  /** Account that verified this device's local learning profile. */
+  wcaAccountId?: string;
   cohort: string;
   instructor: string;
   consent: boolean;

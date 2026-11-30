@@ -228,7 +228,8 @@ export function SettingsModal({ open, onClose, onOpenAdmin }: { open: boolean; o
             <span className="eyebrow">Solo en este navegador</span>
           </div>
           <p className="settings__copy">
-            Tu progreso y tus grabaciones se guardan solo en este navegador: no hay cuentas ni servidores. Descarga una copia antes de
+            Tu progreso y tus grabaciones se guardan en este navegador. Si tienes acceso conectado, WCAHub recibe una copia del avance
+            sin las grabaciones. Descarga un respaldo antes de
             limpiar el navegador o de cambiar de dispositivo, y otra cada semana.
           </p>
           <p className="settings__copy">

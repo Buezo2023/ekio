@@ -1,7 +1,7 @@
 /**
  * "Vocabulario ilustrado" of the workbook: the six illustrated words that open
  * the practice page of every unit (exercises 1.1 … 12.1). Each word uses the
- * book's own illustration (`public/img/book/<word>.webp`) and a human recording.
+ * book's own illustration (`public/img/book/<word>.webp`) and a pre-rendered course clip.
  */
 export const FLASHCARD_UNITS: Record<string, readonly string[]> = {
   u01: ['phone', 'cake', 'cat', 'book', 'house', 'car'],

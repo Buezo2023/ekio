@@ -92,6 +92,9 @@ function cleanProfile(value: unknown, initial: UserProfile): UserProfile {
     onboarded: bool(raw.onboarded, initial.onboarded),
   };
   // Kept for this device's own saves; imports drop it (see keepDeviceRole).
+  if (typeof raw.wcaAccountId === 'string' && /^[0-9a-f-]{36}$/i.test(raw.wcaAccountId)) {
+    profile.wcaAccountId = raw.wcaAccountId;
+  }
   if (raw.role === 'admin') profile.role = 'admin';
   if (typeof raw.unlockAll === 'boolean') profile.unlockAll = raw.unlockAll;
   return profile;

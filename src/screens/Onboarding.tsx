@@ -31,7 +31,7 @@ import { DiagnosticForm } from '../components/DiagnosticForm';
 import { PrivacyModal } from '../components/Privacy';
 import { EmailAuthStep } from '../components/EmailAuthStep';
 import { supabase } from '../lib/supabase';
-import { redeemEkioCode } from '../lib/wcahub';
+import { loadEkioProgress, redeemEkioCode } from '../lib/wcahub';
 
 type Step = 'welcome' | 'access' | 'route' | 'consent' | 'diagnostic' | 'result';
 
@@ -64,7 +64,7 @@ function requestPersistentStorage() {
 
 export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => void }) {
   const { state, saveProfile, speak, toast } = useApp();
-  const [step, setStep] = useState<Step>('welcome');
+  const [step, setStep] = useState<Step>(() => new URLSearchParams(window.location.search).get('desde') === 'wcahub' ? 'access' : 'welcome');
   const [code, setCode] = useState(state.profile.accessCode);
   const [codeError, setCodeError] = useState<string | null>(null);
   const [name, setName] = useState(state.profile.name);
@@ -78,7 +78,8 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [adminAccess, setAdminAccess] = useState(false);
   const [checkingAdmin, setCheckingAdmin] = useState(false);
-  const [emailAuthenticated, setEmailAuthenticated] = useState(!supabase);
+  const [accountId, setAccountId] = useState<string | null>(null);
+  const emailAuthenticated = !supabase || Boolean(accountId);
 
   const stepIndex = STEPS.findIndex((item) => item.id === step);
   const codeValid = useMemo(() => isValidAccessCode(code), [code]);
@@ -101,16 +102,22 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
       onFinish(true);
       return;
     }
-    if (!code.trim()) {
+    if (!supabase && !code.trim()) {
       setCodeError(
         'Introduce el código de acceso de la página 2 de tu libro o el código que te entregó WCA.',
       );
       return;
     }
     if (supabase) {
+      if (!accountId || checkingAdmin) return;
+      if (state.profile.wcaAccountId && state.profile.wcaAccountId !== accountId) {
+        setCodeError('Este perfil local está vinculado a otra cuenta. Abre ekio en otro perfil de navegador.');
+        return;
+      }
       setCheckingAdmin(true);
       try {
-        await redeemEkioCode(code);
+        if (code.trim()) await redeemEkioCode(code, accountId);
+        else await loadEkioProgress(accountId);
       } catch (error) {
         setCheckingAdmin(false);
         setCodeError(error instanceof Error ? error.message : 'No se pudo validar el código.');
@@ -121,8 +128,13 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
       setCodeError(codeConfusion ?? 'Ese código no es válido.');
       return;
     }
-    setCode(formatAccessCode(code));
-    saveProfile({ accessCode: formatAccessCode(code), name: name.trim() || 'Estudiante', cohort: cohort.trim(), instructor: instructor.trim() });
+    saveProfile({
+      accessCode: supabase ? '' : formatAccessCode(code),
+      wcaAccountId: accountId ?? undefined,
+      name: name.trim() || 'Estudiante',
+      cohort: cohort.trim(),
+      instructor: instructor.trim(),
+    });
     setStep('route');
   };
 
@@ -142,8 +154,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
     onFinish();
   };
 
-  const codeHint = codeValid ? null : codeError ?? codeConfusion;
-  const onAuthenticated = useCallback(() => setEmailAuthenticated(true), []);
+  const onAuthenticated = useCallback((user: { id: string } | null) => setAccountId(user?.id ?? null), []);
 
   return (
     <div className="onboarding">
@@ -194,7 +205,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
               <Button variant="primary" size="lg" iconRight={<ArrowRight size={17} />} onClick={() => setStep('access')}>
                 Activar mi acceso
               </Button>
-              <span className="welcome-actions__note"><KeyRound size={14} aria-hidden="true" /> Necesitas el código de acceso de tu libro</span>
+              <span className="welcome-actions__note"><KeyRound size={14} aria-hidden="true" /> Matrícula de Phonics WCA o código de acceso</span>
             </div>
             <button type="button" className="text-link" onClick={() => { setAdminAccess(true); setCode(''); setCodeError(null); setStep('access'); }}>
               <ShieldCheck size={14} aria-hidden="true" /> Acceso de administrador
@@ -224,7 +235,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
             <h1>{adminAccess ? <>Entra al panel <em>de administración.</em></> : <>Activa tu acceso <em>de estudiante.</em></>}</h1>
              <p>{adminAccess
                ? 'Introduce tu código de administrador. El panel se guarda solo en este navegador; no es una cuenta ni protege datos en un servidor.'
-               : 'Crea tu cuenta con tu correo y después confirma el código de la página 2 de tu libro o el código que te entregó tu instructor.'}</p>
+                : 'Entra con tu cuenta de WCAHub si estás matriculado en Phonics. Si adquiriste ekio por separado, entra con tu correo y canjea tu código.'}</p>
             <div className="onboard-quote">
               <BookOpen size={22} aria-hidden="true" />
               <p>{adminAccess ? 'No compartas tu código. Si lo pierdes, habrá que generar uno nuevo y volver a publicar la app.' : 'Este libro es para uso individual de aprendizaje. No compartas enlaces, códigos ni archivos de audio.'}</p>
@@ -240,7 +251,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
             >
               {!adminAccess && <EmailAuthStep onAuthenticated={onAuthenticated} />}
               {adminAccess || emailAuthenticated ? <div className="field">
-                <label htmlFor="onboard-code">{adminAccess ? 'Código de administrador' : 'Código de acceso'}</label>
+                <label htmlFor="onboard-code">{adminAccess ? 'Código de administrador' : 'Código de acceso (no requerido con matrícula)'}</label>
                 <input
                   id="onboard-code"
                   className={`input input--code ${code && codeError ? 'is-invalid' : ''} ${!adminAccess && codeValid ? 'is-valid' : ''}`}
@@ -270,7 +281,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
                 <small id="onboard-code-hint" className={codeValid ? 'field__ok' : undefined} aria-live="polite">
                   {adminAccess
                     ? codeError ?? 'Formato: ADM-XXXX-XXXX-XXXX. El código no se guarda en este dispositivo.'
-                    : codeValid ? <><Check size={12} aria-hidden="true" /> Código válido</> : codeHint ?? 'Formato: WCA-XXXX-XXXX. Puedes escribirlo con o sin guiones.'}
+                    : codeError ?? (supabase ? 'Déjalo vacío para verificar tu matrícula o un código ya canjeado.' : codeConfusion ?? 'Puedes escribir el código con o sin guiones.')}
                 </small>
               </div> : (
                 <p className="auth-step__locked"><Lock size={14} aria-hidden="true" /> Confirma tu correo para desbloquear el código de acceso.</p>
@@ -302,7 +313,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
 
               <div className="onboard-actions">
                 <button type="button" className="text-link" onClick={() => { setCode(''); setCodeError(null); setAdminAccess(false); setStep('welcome'); }}>Volver</button>
-                <Button type="submit" variant="lime" size="lg" iconRight={<ArrowRight size={17} />} disabled={!code.trim() || checkingAdmin || (!adminAccess && !emailAuthenticated)}>
+                <Button type="submit" variant="lime" size="lg" iconRight={<ArrowRight size={17} />} disabled={checkingAdmin || ((adminAccess || !supabase) && !code.trim()) || (!adminAccess && !emailAuthenticated)}>
                   {checkingAdmin ? 'Comprobando…' : adminAccess ? 'Entrar al panel' : 'Validar y continuar'}
                 </Button>
               </div>
