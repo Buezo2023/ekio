@@ -17,7 +17,8 @@ import {
 import type { SessionConfig, Unit } from '../types';
 import { useApp } from '../context/AppContext';
 import { MODULES, MODULE_BY_ID, SOUND_META, UNITS } from '../data/curriculum';
-import { nextUnit, voiceLabDone } from '../lib/engine';
+import { FLASHCARDS } from '../data/flashcards';
+import { nextUnit, spokenWord, voiceLabDone } from '../lib/engine';
 import { BOOK } from '../data/book';
 import { getAverageMastery, getDynamicLevel, masteryColor, weakSounds } from '../lib/progress';
 import { dayKeyFromOffset, localDayKey } from '../lib/utils';
@@ -39,7 +40,7 @@ export function HomeScreen({
   onOpenSettings,
 }: {
   onStart: (config: SessionConfig) => void;
-  onNavigate: (screen: 'map' | 'practice' | 'progress' | 'lab') => void;
+  onNavigate: (screen: 'map' | 'practice' | 'progress' | 'lab' | 'flashcards') => void;
   onVoiceLab: (unitId: string) => void;
   onOpenSettings?: () => void;
 }) {
@@ -66,6 +67,7 @@ export function HomeScreen({
   const backupDue = hasProgress && (!state.lastBackupAt || now.getTime() - state.lastBackupAt > BACKUP_REMINDER_MS);
 
   const proved = voiceLabDone(current.id, state);
+  const vocab = FLASHCARDS.filter((card) => card.units.includes(current.id)).slice(0, 6);
 
   const startCurrent = () => {
     const unit = current;
@@ -212,6 +214,40 @@ export function HomeScreen({
           </div>
         </Card>
       </section>
+
+      {vocab.length > 0 && (
+        <section className="home-vocab">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">Vocabulario visual · reto de 3 segundos</div>
+              <h2>Mira la imagen. Nombra la palabra.</h2>
+              <p>Sin escribir: tu ojo y tu oído hacen el trabajo.</p>
+            </div>
+            <button className="text-link" onClick={() => onNavigate('flashcards')}>
+              Abrir tarjetas <ArrowRight size={14} />
+            </button>
+          </div>
+          <div className="vocab-rail">
+            {vocab.map((item, i) => (
+              <button
+                key={item.word}
+                className={`vocab-tile vocab-tile--${i % 3}`}
+                onClick={() => speak(spokenWord(item))}
+                aria-label={`Escuchar ${item.word}, ${item.es}`}
+              >
+                <span className="vocab-tile__img">
+                  <img src={item.image} alt="" loading="lazy" decoding="async" />
+                </span>
+                <span className="vocab-tile__copy">
+                  <strong lang="en">{item.word}</strong>
+                  <small>{item.es}</small>
+                </span>
+                <span className="vocab-tile__sound"><Volume2 size={14} aria-hidden="true" /></span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="home-grid">
         <Card className="plan-card">

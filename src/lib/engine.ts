@@ -1267,8 +1267,6 @@ export interface FlashcardResult {
   ipa: string;
   sound: string;
   known: boolean;
-  /** Guessed by typing the word before the reveal (harder, better paid). */
-  typed?: boolean;
 }
 
 /**
@@ -1296,8 +1294,8 @@ export function commitFlashcards(
   }
 
   const completionBonus = total >= 10 ? 15 : 0;
-  // Typing the answer is harder than self-reporting: it pays 15 XP instead of 10.
-  const baseXp = results.reduce((sum, result) => sum + (result.known ? (result.typed ? 15 : 10) : 2), 0) + completionBonus;
+  // Recognising the picture before the reveal pays 10 XP; a miss still pays 2 for trying.
+  const baseXp = results.reduce((sum, result) => sum + (result.known ? 10 : 2), 0) + completionBonus;
   const earnedXp = (state.inventory?.boosterUntil ?? 0) > Date.now() ? Math.round(baseXp * 1.5) : baseXp;
   const earnedGems = 3 + Math.round(knownCount / 3);
 
