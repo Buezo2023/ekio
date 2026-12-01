@@ -158,15 +158,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   // EKIO-WCA-01 · keep the local-first experience, but mirror the portable
   // learning state to WCAHub once the account has redeemed an access code.
-  // Audio blobs stay in the private local vault; only progress metadata leaves
-  // the browser.
+  // Keep the local profile (including the code) and voice evidence out of the
+  // progress snapshot sent to WCAHub.
   const remoteSyncTimer = useRef<number | null>(null);
   useEffect(() => {
-    if (!state.profile.onboarded || !state.profile.accessCode) return;
+    const { onboarded, wcaAccountId } = state.profile;
+    if (!onboarded || !wcaAccountId) return;
     if (remoteSyncTimer.current) window.clearTimeout(remoteSyncTimer.current);
     remoteSyncTimer.current = window.setTimeout(() => {
       void syncEkioState({
-        profile: state.profile,
         xp: state.xp,
         gems: state.gems,
         streak: state.streak,
@@ -174,8 +174,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         mastery: state.mastery,
         quests: state.quests,
         challenges: state.challenges,
-        voiceLab: state.voiceLab,
-      }).catch(() => undefined);
+        totals: { sessions: state.totals.sessions },
+      }, wcaAccountId).catch(() => undefined);
     }, 1800);
     return () => {
       if (remoteSyncTimer.current) window.clearTimeout(remoteSyncTimer.current);

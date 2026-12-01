@@ -68,6 +68,7 @@ export const unlocksEverything = (state: Pick<AppState, 'profile'>): boolean => 
  */
 export function keepDeviceRole(imported: AppState, current: Pick<AppState, 'profile'>): AppState {
   const profile = { ...imported.profile };
+  delete profile.wcaAccountId;
   delete profile.role;
   delete profile.unlockAll;
   if (isAdmin(current)) {

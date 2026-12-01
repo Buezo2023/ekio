@@ -5,7 +5,7 @@ import { audioSrc } from './audio-files';
 /**
  * Voice engine.
  *
- * 1. First choice: the pre-rendered human recordings shipped with the app
+ * 1. First choice: the pre-rendered neural voice clips shipped with the app
  *    (`/audio/...`), played through an <audio> element so speed changes keep the
  *    natural pitch of the voice.
  * 2. Fallback: the Web Speech API, used for text that is not part of the
@@ -21,6 +21,8 @@ export interface SpeakOptions {
   onEnd?: () => void;
   /** Play this accent instead of the learner's (e.g. the British "compare" button). */
   accent?: Accent;
+  /** A pre-rendered clip to use in place of the curriculum recording. */
+  recordingSrc?: string;
 }
 
 let voiceCache: SpeechSynthesisVoice[] = [];
@@ -101,6 +103,7 @@ export function useSpeech(accent: Accent, rate: number) {
   const [source, setSource] = useState<AudioSource>(null);
   const [supported] = useState(() => typeof window !== 'undefined');
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -120,16 +123,24 @@ export function useSpeech(accent: Accent, rate: number) {
     };
   }, []);
 
-  const cancel = useCallback(() => {
-    if (audioRef.current) {
-      audioRef.current.pause();
+  const stopPlayback = useCallback(() => {
+    const audio = audioRef.current;
+    if (audio) {
       audioRef.current = null;
+      audio.pause();
     }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (utteranceRef.current) {
+      utteranceRef.current = null;
       window.speechSynthesis.cancel();
     }
-    setSpeaking(false);
   }, []);
+
+  useEffect(() => stopPlayback, [stopPlayback]);
+
+  const cancel = useCallback(() => {
+    stopPlayback();
+    setSpeaking(false);
+  }, [stopPlayback]);
 
   const speakWithSynthesis = useCallback(
     (text: string, options?: SpeakOptions) => {
@@ -145,16 +156,20 @@ export function useSpeech(accent: Accent, rate: number) {
       utterance.pitch = 1;
       const voice = pickVoice(voices.length ? voices : voiceCache, voiceAccent);
       if (voice) utterance.voice = voice;
-      utterance.onstart = () => setSpeaking(true);
-      utterance.onend = () => {
+      utteranceRef.current = utterance;
+      utterance.onstart = () => {
+        if (utteranceRef.current === utterance) setSpeaking(true);
+      };
+      const finish = () => {
+        if (utteranceRef.current !== utterance) return;
+        utteranceRef.current = null;
         setSpeaking(false);
         options?.onEnd?.();
       };
-      utterance.onerror = () => {
-        setSpeaking(false);
-        options?.onEnd?.();
-      };
+      utterance.onend = finish;
+      utterance.onerror = finish;
       setSource('synthesis');
+      window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utterance);
     },
     [accent, rate, voices],
@@ -169,7 +184,7 @@ export function useSpeech(accent: Accent, rate: number) {
         return;
       }
 
-      const src = audioSrc(clean, options?.accent ?? accent);
+      const src = options?.recordingSrc ?? audioSrc(clean, options?.accent ?? accent);
       if (!src || typeof window === 'undefined' || isMissingRecording(src)) {
         setSource('synthesis');
         speakWithSynthesis(clean, options);
@@ -184,11 +199,9 @@ export function useSpeech(accent: Accent, rate: number) {
       setSource('recording');
       setSpeaking(true);
 
-      let finished = false;
       const finish = (handled: () => void) => {
-        if (finished) return;
-        finished = true;
-        if (audioRef.current === audio) audioRef.current = null;
+        if (audioRef.current !== audio) return;
+        audioRef.current = null;
         handled();
       };
 
@@ -197,25 +210,25 @@ export function useSpeech(accent: Accent, rate: number) {
           setSpeaking(false);
           options?.onEnd?.();
         });
-      audio.onerror = () =>
+      const fallback = () =>
         finish(() => {
           missingRecordings.set(src, Date.now());
           setSpeaking(false);
           speakWithSynthesis(clean, options);
         });
+      audio.onerror = fallback;
 
-      const attempt = audio.play();
-      if (attempt && typeof attempt.catch === 'function') {
-        attempt.catch((error: DOMException) => {
-          // Autoplay policy: keep quiet instead of blaming the recording.
-          if (error?.name === 'NotAllowedError') {
-            finish(() => {
-              setSpeaking(false);
-              options?.onEnd?.();
-            });
-          }
+      void audio.play()?.catch((error: DOMException) => {
+        if (error?.name === 'NotSupportedError') {
+          fallback();
+          return;
+        }
+        // Autoplay and interrupted playback shouldn't mark a clip as missing.
+        finish(() => {
+          setSpeaking(false);
+          options?.onEnd?.();
         });
-      }
+      });
     },
     [accent, cancel, rate, speakWithSynthesis],
   );

@@ -26,7 +26,7 @@ export function audioSrc(text: string, accent: Accent): string | null {
   return file ? `/audio/${AUDIO_ACCENT_DIR[accent]}/${file}.mp3` : null;
 }
 
-/** True when a human recording exists for this exact text. */
+/** True when a pre-rendered course clip exists for this exact text. */
 export function hasRecordingFor(text: string): boolean {
   return audioFile(text) !== null;
 }

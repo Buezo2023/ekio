@@ -68,6 +68,7 @@ export function LabScreen({
   );
   const target = text.trim() || meta.guideWord;
   const challengeDone = Boolean(state.challenges[unit.id]);
+  const comparisonAccent = state.profile.accent === 'en-GB' ? 'en-US' : 'en-GB';
 
   useEffect(() => {
     if (initialText) setText(initialText);
@@ -150,9 +151,9 @@ export function LabScreen({
       .catch(() => setPlayingRecording(false));
   };
 
-  const compareBritish = () => {
+  const compareAccent = () => {
     cue('click');
-    speak(target, { slow: speed === 'slow', accent: 'en-GB' });
+    speak(target, { slow: speed === 'slow', accent: comparisonAccent });
   };
 
   const resetTake = () => {
@@ -168,7 +169,9 @@ export function LabScreen({
     audio.pause();
     setPlayingRecording(false);
     speak(target, {
+      slow: speed === 'slow',
       onEnd: () => {
+        if (audioRef.current !== audio) return;
         audio.currentTime = 0;
         void audio
           .play()
@@ -246,8 +249,8 @@ export function LabScreen({
                 <span>Escuchar modelo</span>
                 <kbd aria-label={`velocidad ${playbackRate.toFixed(2)}`}>{playbackRate.toFixed(2)}×</kbd>
               </button>
-              <button className="text-link text-link--light" onClick={compareBritish}>
-                <Headphones size={13} aria-hidden="true" /> Comparar con británico
+              <button className="text-link text-link--light" onClick={compareAccent}>
+                <Headphones size={13} aria-hidden="true" /> Comparar con {comparisonAccent === 'en-GB' ? 'británico' : 'estadounidense'}
               </button>
               <span className={`booth-source ${recorded ? 'is-recorded' : ''}`}>
                 {recorded ? 'Audio del curso' : 'Voz del navegador'}

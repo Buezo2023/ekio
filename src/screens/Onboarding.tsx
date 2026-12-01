@@ -4,12 +4,7 @@ import {
   BookOpen,
   Check,
   ChevronRight,
-  Ear,
-  Eye,
   Flame,
-  Hammer,
-  KeyRound,
-  Link2,
   Lock,
   Mic,
   ShieldCheck,
@@ -21,17 +16,18 @@ import {
 } from 'lucide-react';
 import type { Route } from '../types';
 import { useApp } from '../context/AppContext';
-import { BOOK, CONSENT, METHOD, ROUTES, WELCOME } from '../data/book';
+import { BOOK, CONSENT, ROUTES } from '../data/book';
 import { UNITS } from '../data/curriculum';
 import { DEMO_ACCESS_CODE, accessCodeConfusion, formatAccessCode, isValidAccessCode } from '../lib/access';
 import { looksLikeAdminCode, verifyAdminCode } from '../lib/admin';
 import { Badge, Button, Card, Logo } from '../components/ui';
-import { BrandImagotipo, BrandSymbol, Conny } from '../components/brand';
+import { Conny } from '../components/brand';
 import { DiagnosticForm } from '../components/DiagnosticForm';
 import { PrivacyModal } from '../components/Privacy';
 import { EmailAuthStep } from '../components/EmailAuthStep';
 import { supabase } from '../lib/supabase';
-import { redeemEkioCode } from '../lib/wcahub';
+import { loadEkioProgress, redeemEkioCode } from '../lib/wcahub';
+import { Landing } from './Landing';
 
 type Step = 'welcome' | 'access' | 'route' | 'consent' | 'diagnostic' | 'result';
 
@@ -51,8 +47,6 @@ const GOALS = [
   { value: 250, label: 'Intenso', hint: '25 min al día' },
 ];
 
-const METHOD_ICONS = { hear: Ear, see: Eye, build: Hammer, connect: Link2, prove: Mic };
-
 /** Ask the browser not to evict our storage (progress + recordings) under pressure. Called from a user gesture. */
 function requestPersistentStorage() {
   if (typeof navigator === 'undefined' || !navigator.storage?.persist) return;
@@ -64,7 +58,7 @@ function requestPersistentStorage() {
 
 export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => void }) {
   const { state, saveProfile, speak, toast } = useApp();
-  const [step, setStep] = useState<Step>('welcome');
+  const [step, setStep] = useState<Step>(() => new URLSearchParams(window.location.search).get('desde') === 'wcahub' ? 'access' : 'welcome');
   const [code, setCode] = useState(state.profile.accessCode);
   const [codeError, setCodeError] = useState<string | null>(null);
   const [name, setName] = useState(state.profile.name);
@@ -78,7 +72,8 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [adminAccess, setAdminAccess] = useState(false);
   const [checkingAdmin, setCheckingAdmin] = useState(false);
-  const [emailAuthenticated, setEmailAuthenticated] = useState(!supabase);
+  const [accountId, setAccountId] = useState<string | null>(null);
+  const emailAuthenticated = !supabase || Boolean(accountId);
 
   const stepIndex = STEPS.findIndex((item) => item.id === step);
   const codeValid = useMemo(() => isValidAccessCode(code), [code]);
@@ -101,16 +96,22 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
       onFinish(true);
       return;
     }
-    if (!code.trim()) {
+    if (!supabase && !code.trim()) {
       setCodeError(
         'Introduce el código de acceso de la página 2 de tu libro o el código que te entregó WCA.',
       );
       return;
     }
     if (supabase) {
+      if (!accountId || checkingAdmin) return;
+      if (state.profile.wcaAccountId && state.profile.wcaAccountId !== accountId) {
+        setCodeError('Este perfil local está vinculado a otra cuenta. Abre ekio en otro perfil de navegador.');
+        return;
+      }
       setCheckingAdmin(true);
       try {
-        await redeemEkioCode(code);
+        if (code.trim()) await redeemEkioCode(code, accountId);
+        else await loadEkioProgress(accountId);
       } catch (error) {
         setCheckingAdmin(false);
         setCodeError(error instanceof Error ? error.message : 'No se pudo validar el código.');
@@ -121,8 +122,13 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
       setCodeError(codeConfusion ?? 'Ese código no es válido.');
       return;
     }
-    setCode(formatAccessCode(code));
-    saveProfile({ accessCode: formatAccessCode(code), name: name.trim() || 'Estudiante', cohort: cohort.trim(), instructor: instructor.trim() });
+    saveProfile({
+      accessCode: supabase ? '' : formatAccessCode(code),
+      wcaAccountId: accountId ?? undefined,
+      name: name.trim() || 'Estudiante',
+      cohort: cohort.trim(),
+      instructor: instructor.trim(),
+    });
     setStep('route');
   };
 
@@ -142,8 +148,20 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
     onFinish();
   };
 
-  const codeHint = codeValid ? null : codeError ?? codeConfusion;
-  const onAuthenticated = useCallback(() => setEmailAuthenticated(true), []);
+  const onAuthenticated = useCallback((user: { id: string } | null) => setAccountId(user?.id ?? null), []);
+
+  if (step === 'welcome') {
+    return (
+      <>
+        <Landing
+          onAccess={() => setStep('access')}
+          onAdmin={() => { setAdminAccess(true); setCode(''); setCodeError(null); setStep('access'); }}
+          onPrivacy={() => setPrivacyOpen(true)}
+        />
+        <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+      </>
+    );
+  }
 
   return (
     <div className="onboarding">
@@ -161,61 +179,8 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
             </li>
           ))}
         </ol>
-        <span className="onboarding__privacy"><Lock size={13} aria-hidden="true" /> Todo se guarda en tu dispositivo</span>
+        <span className="onboarding__privacy"><Lock size={13} aria-hidden="true" /> Tus grabaciones quedan en tu dispositivo</span>
       </header>
-
-      {step === 'welcome' && (
-        <main className="onboarding__main onboarding__main--welcome">
-          <div className="welcome-copy">
-            <div className="eyebrow welcome-kicker">Educación · Bilingüe · Global</div>
-            <h1 className="filete">
-              Tu voz se puede<br />
-              <em>entrenar.</em>
-            </h1>
-            <p className="welcome-lead">{WELCOME.paragraphs[0]}</p>
-            <div className="welcome-method" aria-label="Método ekio Clear Voice">
-              {METHOD.map((item) => {
-                const Icon = METHOD_ICONS[item.id];
-                return (
-                  <div key={item.id} className="welcome-method__step">
-                    <Icon size={16} aria-hidden="true" />
-                    <strong lang="en">{item.en}</strong>
-                    <span>{item.es}</span>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="welcome-facts">
-              <div><strong>12</strong><span>unidades del libro</span></div>
-              <div><strong>44</strong><span>sonidos del póster</span></div>
-              <div><strong>4</strong><span>juegos</span></div>
-            </div>
-            <div className="welcome-actions">
-              <Button variant="primary" size="lg" iconRight={<ArrowRight size={17} />} onClick={() => setStep('access')}>
-                Activar mi acceso
-              </Button>
-              <span className="welcome-actions__note"><KeyRound size={14} aria-hidden="true" /> Necesitas el código de acceso de tu libro</span>
-            </div>
-            <button type="button" className="text-link" onClick={() => { setAdminAccess(true); setCode(''); setCodeError(null); setStep('access'); }}>
-              <ShieldCheck size={14} aria-hidden="true" /> Acceso de administrador
-            </button>
-          </div>
-
-          <div className="welcome-cover on-blue">
-            <BrandSymbol className="welcome-cover__symbol" />
-            <div className="welcome-cover__logo">
-              <BrandImagotipo surface="blue" />
-            </div>
-            <div className="welcome-cover__program">
-              <span className="eyebrow">{BOOK.program}</span>
-              <strong>{'12\u00a0semanas · 12\u00a0unidades · 12\u00a0insignias'}</strong>
-              <span className="welcome-cover__rule" aria-hidden="true" />
-              <p>{BOOK.tagline}</p>
-            </div>
-            <Conny pose="wave" className="welcome-cover__conny" />
-          </div>
-        </main>
-      )}
 
       {step === 'access' && (
         <main className="onboarding__main onboarding__main--split">
@@ -224,7 +189,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
             <h1>{adminAccess ? <>Entra al panel <em>de administración.</em></> : <>Activa tu acceso <em>de estudiante.</em></>}</h1>
              <p>{adminAccess
                ? 'Introduce tu código de administrador. El panel se guarda solo en este navegador; no es una cuenta ni protege datos en un servidor.'
-               : 'Crea tu cuenta con tu correo y después confirma el código de la página 2 de tu libro o el código que te entregó tu instructor.'}</p>
+                : 'Entra con tu cuenta de WCAHub si estás matriculado en Phonics. Si adquiriste ekio por separado, entra con tu correo y canjea tu código.'}</p>
             <div className="onboard-quote">
               <BookOpen size={22} aria-hidden="true" />
               <p>{adminAccess ? 'No compartas tu código. Si lo pierdes, habrá que generar uno nuevo y volver a publicar la app.' : 'Este libro es para uso individual de aprendizaje. No compartas enlaces, códigos ni archivos de audio.'}</p>
@@ -240,7 +205,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
             >
               {!adminAccess && <EmailAuthStep onAuthenticated={onAuthenticated} />}
               {adminAccess || emailAuthenticated ? <div className="field">
-                <label htmlFor="onboard-code">{adminAccess ? 'Código de administrador' : 'Código de acceso'}</label>
+                <label htmlFor="onboard-code">{adminAccess ? 'Código de administrador' : 'Código de acceso (no requerido con matrícula)'}</label>
                 <input
                   id="onboard-code"
                   className={`input input--code ${code && codeError ? 'is-invalid' : ''} ${!adminAccess && codeValid ? 'is-valid' : ''}`}
@@ -270,7 +235,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
                 <small id="onboard-code-hint" className={codeValid ? 'field__ok' : undefined} aria-live="polite">
                   {adminAccess
                     ? codeError ?? 'Formato: ADM-XXXX-XXXX-XXXX. El código no se guarda en este dispositivo.'
-                    : codeValid ? <><Check size={12} aria-hidden="true" /> Código válido</> : codeHint ?? 'Formato: WCA-XXXX-XXXX. Puedes escribirlo con o sin guiones.'}
+                    : codeError ?? (supabase ? 'Déjalo vacío para verificar tu matrícula o un código ya canjeado.' : codeConfusion ?? 'Puedes escribir el código con o sin guiones.')}
                 </small>
               </div> : (
                 <p className="auth-step__locked"><Lock size={14} aria-hidden="true" /> Confirma tu correo para desbloquear el código de acceso.</p>
@@ -302,7 +267,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
 
               <div className="onboard-actions">
                 <button type="button" className="text-link" onClick={() => { setCode(''); setCodeError(null); setAdminAccess(false); setStep('welcome'); }}>Volver</button>
-                <Button type="submit" variant="lime" size="lg" iconRight={<ArrowRight size={17} />} disabled={!code.trim() || checkingAdmin || (!adminAccess && !emailAuthenticated)}>
+                <Button type="submit" variant="lime" size="lg" iconRight={<ArrowRight size={17} />} disabled={checkingAdmin || ((adminAccess || !supabase) && !code.trim()) || (!adminAccess && !emailAuthenticated)}>
                   {checkingAdmin ? 'Comprobando…' : adminAccess ? 'Entrar al panel' : 'Validar y continuar'}
                 </Button>
               </div>
@@ -481,7 +446,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
             <h2>{name.trim() || 'Estudiante'}</h2>
             <p>{ROUTES.find((item) => item.id === route)?.meaning}</p>
             <div className="onboard-result-card__facts">
-              <span><Check size={14} aria-hidden="true" /> Código {formatAccessCode(code) || state.profile.accessCode}</span>
+              <span><Check size={14} aria-hidden="true" /> Acceso verificado</span>
               {cohort && <span><Check size={14} aria-hidden="true" /> Cohorte {cohort}</span>}
             </div>
             <div className="onboard-result-card__next">
@@ -493,7 +458,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: (admin?: boolean) => 
       )}
 
       <footer className="onboarding__foot">
-        <span><Lock size={12} aria-hidden="true" /> Sin cuentas. Tu progreso y tus grabaciones se guardan en este navegador.</span>
+        <span><Lock size={12} aria-hidden="true" /> Tus grabaciones se guardan en este navegador.</span>
         <button type="button" className="text-link onboarding__foot-privacy" onClick={() => setPrivacyOpen(true)}>Privacidad</button>
         <span className="onboarding__foot-brand">{BOOK.institution}</span>
       </footer>

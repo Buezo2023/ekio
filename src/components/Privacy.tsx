@@ -9,8 +9,9 @@ export function PrivacyContent() {
         <h3>Qué se guarda y dónde</h3>
         <p>
           Tu progreso (XP, unidades, palabras para repasar, ajustes) y los datos que escribas (nombre, cohorte, instructor, código de
-          acceso) se guardan en el almacenamiento local de este navegador. Tus grabaciones del Voice Lab y del diagnóstico se guardan en
-          la base de datos local del navegador. La app no tiene cuentas ni servidores propios: {BOOK.institution} no recibe estos datos.
+          acceso) se guardan en el almacenamiento local de este navegador. Si activas tu acceso con una cuenta conectada a WCAHub,
+          WCAHub recibe el código para validarlo y una copia del avance, como tu XP, unidades y número de sesiones. Tus grabaciones
+          del Voice Lab y del diagnóstico se guardan en la base de datos local del navegador.
         </p>
       </section>
       <section>
