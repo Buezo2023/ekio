@@ -15,6 +15,7 @@ import {
   Shuffle,
   Sparkles,
   Target,
+  Timer,
   Volume2,
   Waves,
 } from 'lucide-react';
@@ -205,13 +206,17 @@ export function PracticeScreen({
       <section className="flash-banner">
         <button className="flash-banner__card" onClick={() => onNavigate('flashcards')}>
           <span className="flash-banner__art" aria-hidden="true">
-            <img src="/img/book/phone.webp" alt="" />
-            <span className="flash-banner__q">¿Qué es esto?</span>
+            <span className="flash-banner__ghost flash-banner__ghost--back" />
+            <span className="flash-banner__ghost flash-banner__ghost--mid" />
+            <span className="flash-banner__face">
+              <img src="/img/book/ship.webp" alt="" />
+            </span>
+            <span className="flash-banner__timer"><Timer size={12} /> 3 s</span>
           </span>
           <span className="flash-banner__copy">
-            <span className="eyebrow">Tarjetas de imagen</span>
-            <strong>Mira. Adivina. Escucha.</strong>
-            <small>Una imagen, 3 segundos y la respuesta con su IPA y audio. Ideal para fijar palabras concretas.</small>
+            <span className="eyebrow">Reto visual · sin escribir</span>
+            <strong>Mira. Adivina. Voltea.</strong>
+            <small>Una imagen, 3 segundos y la respuesta con su IPA y audio. Vocabulario a velocidad mental.</small>
           </span>
           <span className="flash-banner__cta">
             Jugar <ChevronRight size={16} />
