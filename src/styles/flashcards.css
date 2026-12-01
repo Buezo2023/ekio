@@ -953,10 +953,9 @@
     min-height: clamp(400px, calc(100dvh - 290px), 540px);
   }
 
+  /* The top bar already carries combo and progress; keep the card alone here. */
   .flash-side {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: none;
   }
 }
 
@@ -978,14 +977,6 @@
 
   .flash-panel {
     padding: 26px 24px 28px;
-  }
-
-  .flash-side {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .flash-side__combo {
-    grid-column: 1 / -1;
   }
 }
 
@@ -1043,10 +1034,6 @@
   .flash-question h1,
   .flash-answer h1 {
     font-size: clamp(36px, 10vw, 48px);
-  }
-
-  .flash-side {
-    display: none;
   }
 
   .flash-summary {
