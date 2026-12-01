@@ -21,6 +21,8 @@ export interface SpeakOptions {
   onEnd?: () => void;
   /** Play this accent instead of the learner's (e.g. the British "compare" button). */
   accent?: Accent;
+  /** A pre-rendered clip to use in place of the curriculum recording. */
+  recordingSrc?: string;
 }
 
 let voiceCache: SpeechSynthesisVoice[] = [];
@@ -182,7 +184,7 @@ export function useSpeech(accent: Accent, rate: number) {
         return;
       }
 
-      const src = audioSrc(clean, options?.accent ?? accent);
+      const src = options?.recordingSrc ?? audioSrc(clean, options?.accent ?? accent);
       if (!src || typeof window === 'undefined' || isMissingRecording(src)) {
         setSource('synthesis');
         speakWithSynthesis(clean, options);

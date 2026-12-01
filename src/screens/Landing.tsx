@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Play, Square } from 'lucide-react';
 import { BrandImagotipo } from '../components/brand';
+import { AUDIO_ACCENT_DIR } from '../lib/audio-files';
 import { useSpeech } from '../lib/speech';
 import type { Accent } from '../types';
 import '../styles/landing.css';
@@ -30,7 +31,10 @@ export function Landing({ onAccess, onAdmin, onPrivacy }: {
       return;
     }
     setActiveWord(word);
-    speak(word, { onEnd: () => setActiveWord(null) });
+    speak(word, {
+      recordingSrc: `/audio/landing/eleven-v4/${AUDIO_ACCENT_DIR[accent]}/${word}.mp3`,
+      onEnd: () => setActiveWord(null),
+    });
   };
 
   return (
