@@ -343,9 +343,17 @@ function wordSimilarity(a: string, b: string): number {
  * `1 - wordSimilarity`, so near-right words earn partial credit and a missed
  * word only costs its share.
  */
+/** Drops provider event tags such as `[laughs]` and squeezes extra whitespace. */
+export function cleanTranscript(text: string): string {
+  return text
+    .replace(/\[[^\]]*\]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function speechSimilarity(heard: string, target: string): number {
-  const h = normalizeText(heard);
-  const t = normalizeText(target);
+  const h = normalizeText(cleanTranscript(heard));
+  const t = normalizeText(cleanTranscript(target));
   if (!h && !t) return 0;
   if (h === t) return 1;
 

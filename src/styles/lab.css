@@ -458,36 +458,43 @@
   font-weight: 550;
 }
 
-/* Self rating ------------------------------------------------------ */
+/* Automatic analysis ----------------------------------------------- */
 
-.booth-rating {
+.booth-analysis {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 12px 2px 0;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 12px;
   border-top: 1px solid rgba(248, 248, 248, 0.09);
 }
 
-.booth-rating .eyebrow {
+.booth-analysis__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.booth-analysis__head .eyebrow {
   color: rgba(248, 248, 248, 0.8);
 }
 
-.booth-rating p {
-  margin-top: 2px;
-  color: rgba(248, 248, 248, 0.8);
+.booth-analysis__head p {
+  margin: 2px 0 0;
+  color: rgba(248, 248, 248, 0.65);
   font-size: 10.5px;
+  line-height: 1.4;
 }
 
-.booth-rating .rating-row {
-  flex: none;
-  justify-content: flex-end;
-  gap: 5px;
+.booth-analysis .speak-analysis {
+  margin-top: 0;
 }
 
-.booth-rating .rating {
-  padding: 7px 10px;
-  font-size: 10px;
+.booth-analysis__hint {
+  margin: 0;
+  color: rgba(248, 248, 248, 0.55);
+  font-size: 10.5px;
+  line-height: 1.45;
 }
 
 .booth-note {
@@ -862,15 +869,10 @@
     grid-template-columns: 1fr;
   }
 
-  .booth-rating {
+  .booth-analysis__head {
     flex-direction: column;
     align-items: flex-start;
-    gap: 9px;
-  }
-
-  .booth-rating .rating-row {
-    justify-content: flex-start;
-    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .recorder--booth {

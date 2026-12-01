@@ -77,7 +77,7 @@ export const GAMES: Game[] = [
     units: 'Todas las unidades',
     afterUnitId: 'u09',
     rules:
-      'Lee la palabra en voz alta. Si tu navegador tiene reconocimiento de voz, puntúa qué tan cerca quedó lo que entendió (80% o más es una pronunciación clara); si no, te autoevalúas.',
+      'Lee la palabra en voz alta. El sistema analiza tu audio, lo transcribe y compara lo que dijiste con la palabra (80% o más es una pronunciación clara). Sin autoevaluación.',
     page: 0,
     arcade: true,
   },

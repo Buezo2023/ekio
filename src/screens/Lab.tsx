@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { POSTER_SOUNDS, SOUND_META, UNIT_BY_ID, UNITS } from '../data/curriculum';
-import { isSpeechRecognitionSupported, useRecorder } from '../lib/recorder';
+import { useRecorder } from '../lib/recorder';
 import { pronunciationHint } from '../lib/pronunciation';
 import { masteryColor, masteryLabel } from '../lib/progress';
 import { spokenWord } from '../lib/engine';
@@ -24,12 +24,6 @@ import { uniqueBy } from '../lib/utils';
 import { Badge, Button, Card, Modal, Segmented } from '../components/ui';
 import { IPAChart, MouthDiagram } from '../components/visuals';
 import { PageHeader } from '../components/shell';
-
-const RATINGS = [
-  { value: 2, label: 'Claro', hint: 'Se entiende sin esfuerzo' },
-  { value: 1, label: 'Casi', hint: 'Falta un ajuste' },
-  { value: 0, label: 'Otra vez', hint: 'Necesito repetir' },
-];
 
 const formatTime = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
@@ -45,11 +39,9 @@ export function LabScreen({
   const { state, speak, stopSpeech, cue, markChallenge, toast, hasRecording } = useApp();
   const [sound, setSound] = useState(initialSound && SOUND_META.some((meta) => meta.sound === initialSound) ? initialSound : '/ɪ/');
   const [text, setText] = useState(initialText ?? '');
-  const [selfRating, setSelfRating] = useState<number | null>(null);
   const [speed, setSpeed] = useState<'normal' | 'slow'>('normal');
   const [chartOpen, setChartOpen] = useState(false);
   const [playingRecording, setPlayingRecording] = useState(false);
-  const [recognition] = useState(isSpeechRecognitionSupported);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const soundTimer = useRef<number | null>(null);
   const recorder = useRecorder(state.profile.accent);
@@ -111,7 +103,6 @@ export function LabScreen({
     if (!nextMeta) return;
     const previousGuide = meta.guideWord;
     setSound(next);
-    setSelfRating(null);
     recorder.reset();
     if (!text.trim() || text.trim().toLowerCase() === previousGuide.toLowerCase()) {
       setText('');
@@ -133,7 +124,6 @@ export function LabScreen({
     if (recorder.status === 'requesting') return;
     stopSpeech();
     cue('record');
-    setSelfRating(null);
     await recorder.start(target);
   };
 
@@ -158,7 +148,6 @@ export function LabScreen({
 
   const resetTake = () => {
     recorder.reset();
-    setSelfRating(null);
     setPlayingRecording(false);
   };
 
@@ -188,8 +177,8 @@ export function LabScreen({
     <div className="page page--lab">
       <PageHeader
         eyebrow="Laboratorio de voz"
-        title={<>Escúchate.<br /><em>Luego decide.</em></>}
-        description="El modelo, tu voz y una comparación honesta. Si tu navegador tiene reconocimiento de voz, verás qué tan cerca quedó lo que entendió: es una pista, no una nota. La mejora nace de escuchar la diferencia."
+        title={<>Graba.<br /><em>Te decimos qué oímos.</em></>}
+        description="Graba una palabra o frase y el sistema te dice qué entendió, cuánto se acercó al modelo y qué sonido ajustar. Sin autoevaluación: la app escucha por ti y te devuelve una pista concreta."
         action={
           <div className="lab-head-meta">
             <Badge tone="teal"><Waves size={12} aria-hidden="true" /> {meta.sound} · <span lang="en">{meta.guideWord}</span></Badge>
@@ -261,10 +250,6 @@ export function LabScreen({
             </div>
           </div>
 
-          {!recognition && (
-            <p className="booth-note"><Info size={14} aria-hidden="true" /> Tu navegador no ofrece reconocimiento de voz: no verás puntuación. La comparación auditiva y tu autoevaluación son suficientes.</p>
-          )}
-
           <div className={`recorder recorder--booth ${recorder.status === 'recording' ? 'is-recording' : ''} ${recorder.status === 'ready' ? 'is-ready' : ''} ${recorder.status === 'error' ? 'is-error' : ''}`}>
             <div className="recorder__visual">
               <div className="recorder__bars" aria-hidden="true">
@@ -288,7 +273,11 @@ export function LabScreen({
               {recorder.status === 'idle' && 'Pulsa el micrófono y repite el modelo. Sin prisa.'}
               {recorder.status === 'requesting' && 'Pidiendo permiso al micrófono…'}
               {recorder.status === 'recording' && 'Grabando. Habla con calma y articula la vocal.'}
-              {recorder.status === 'ready' && 'Toma lista. Escúchate y compara.'}
+              {recorder.status === 'ready' && recorder.asrStatus === 'checking' && 'Analizando tu toma…'}
+              {recorder.status === 'ready' && recorder.asrStatus === 'done' && 'Listo. Esto entendió el sistema.'}
+              {recorder.status === 'ready' && recorder.asrStatus === 'nomatch' && 'No detectamos voz. Graba otra toma.'}
+              {recorder.status === 'ready' && recorder.asrStatus === 'error' && 'No pudimos analizarla. Intenta otra vez.'}
+              {recorder.status === 'ready' && recorder.asrStatus === 'idle' && 'Toma lista. Escúchate y compara.'}
               {recorder.status === 'error' && (recorder.error ?? 'No pudimos grabar.')}
             </div>
             {recorder.url && (
@@ -315,14 +304,28 @@ export function LabScreen({
             </div>
             <div className="booth-compare__card">
               <span className="eyebrow">Tu grabación</span>
-              <strong>{recorder.url ? (recorder.transcript ? `“${recorder.transcript}”` : 'Lista para comparar') : 'Aún sin grabar'}</strong>
+              <strong>
+                {recorder.url
+                  ? recorder.transcript
+                    ? `“${recorder.transcript}”`
+                    : recorder.asrStatus === 'checking'
+                      ? 'Analizando…'
+                      : 'Sin voz detectada'
+                  : 'Aún sin grabar'}
+              </strong>
               {recorder.score !== null ? (
                 <span className={`booth-score ${recorder.score >= 70 ? 'is-good' : recorder.score >= 45 ? 'is-mid' : 'is-low'}`}>
-                  {recorder.score}% de parecido (aproximado)
+                  {recorder.score}% de parecido con el modelo
                 </span>
               ) : (
                 <span className="booth-score is-muted">
-                  {recorder.asrStatus === 'nomatch' ? 'El reconocimiento no te entendió esta vez' : 'El reconocimiento es aproximado'}
+                  {recorder.asrStatus === 'checking'
+                    ? 'El sistema está escuchando tu toma'
+                    : recorder.asrStatus === 'nomatch'
+                      ? 'No detectamos voz esta vez'
+                      : recorder.asrStatus === 'error'
+                        ? 'Análisis interrumpido'
+                        : 'Graba para ver la puntuación'}
                 </span>
               )}
             </div>
@@ -332,41 +335,55 @@ export function LabScreen({
             <p className="booth-note booth-note--hint"><Info size={14} /> {speakHint}</p>
           )}
 
-          <div className="booth-rating">
-            <div>
-              <span className="eyebrow">Y ahora, tu oído</span>
-              <p>¿Cómo te escuchaste frente al modelo?</p>
+          <div className="booth-analysis">
+            <div className="booth-analysis__head">
+              <div>
+                <span className="eyebrow">Análisis automático</span>
+                <p>El sistema transcribe tu toma y la compara con «{target}».</p>
+              </div>
+              {recorder.score !== null && <span className="score-pill">{recorder.score}%</span>}
             </div>
-            <div className="rating-row" role="radiogroup" aria-label="¿Cómo te escuchaste frente al modelo?">
-              {RATINGS.map((rating) => (
-                <button
-                  key={rating.value}
-                  role="radio"
-                  aria-checked={selfRating === rating.value}
-                  className={`rating rating--dark ${selfRating === rating.value ? 'is-active' : ''}`}
-                  onClick={() => {
-                    if (rating.value === 0) resetTake();
-                    setSelfRating(rating.value);
-                    cue(rating.value === 2 ? 'correct' : 'click');
-                  }}
-                  title={rating.hint}
-                >
-                  <span className={`rating__dot rating__dot--${rating.value}`} aria-hidden="true" />
-                  {rating.label}
+
+            {recorder.asrStatus === 'checking' && (
+              <div className="speak-analysis is-checking" role="status">
+                <span className="speak-analysis__pulse" aria-hidden="true"><i /><i /><i /><i /></span>
+                <div className="speak-analysis__copy">
+                  <span>Analizando</span>
+                  <strong>Escuchando tu voz…</strong>
+                </div>
+              </div>
+            )}
+
+            {recorder.asrStatus === 'done' && (
+              <div className={`speak-analysis ${(recorder.score ?? 0) >= 60 ? 'is-clear' : 'is-soft'}`} role="status">
+                <div className="speak-analysis__copy">
+                  <span>Entendimos</span>
+                  <strong lang="en">“{recorder.transcript}”</strong>
+                  <small>{(recorder.score ?? 0) >= 60 ? 'Voz clara. Prueba una frase con este sonido.' : `Casi. Ajusta la boca: ${meta.mouth.tip}`}</small>
+                </div>
+                <span className="score-pill">{recorder.score ?? 0}%</span>
+              </div>
+            )}
+
+            {(recorder.asrStatus === 'nomatch' || recorder.asrStatus === 'error') && (
+              <div className="speak-analysis is-empty" role="status">
+                <div className="speak-analysis__copy">
+                  <span>{recorder.asrStatus === 'nomatch' ? 'Sin voz detectada' : 'Análisis interrumpido'}</span>
+                  <strong>{recorder.asrStatus === 'nomatch' ? 'No te escuchamos esta vez.' : 'No pudimos revisar la toma.'}</strong>
+                  <small>{recorder.asrError ?? (recorder.asrStatus === 'nomatch' ? 'Graba otra toma más cerca del micrófono.' : 'Revisa tu conexión y vuelve a intentar.')}</small>
+                </div>
+                <button className="text-link text-link--light" onClick={resetTake}>
+                  <RotateCcw size={13} /> Otra toma
                 </button>
-              ))}
-            </div>
+              </div>
+            )}
+
+            {!recorder.url && (
+              <p className="booth-analysis__hint">
+                Graba una toma y aquí verás qué entendió el sistema, sin autoevaluarte.
+              </p>
+            )}
           </div>
-          {selfRating !== null && (
-            <p className="booth-note" role="status">
-              <Info size={14} aria-hidden="true" />{' '}
-              {selfRating === 2
-                ? 'Bien. Prueba ahora una frase con este sonido o elige el siguiente.'
-                : selfRating === 1
-                  ? `Casi. Ajusta la boca: ${meta.mouth.tip}`
-                  : 'Escucha el modelo dos veces y graba otra toma, más despacio.'}
-            </p>
-          )}
         </Card>
 
         <div className="lab-side">

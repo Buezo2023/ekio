@@ -1,47 +1,43 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Accent } from '../types';
-import { speechSimilarity } from './pronunciation';
+import { cleanTranscript, speechSimilarity } from './pronunciation';
 
 export type RecorderStatus = 'idle' | 'requesting' | 'recording' | 'ready' | 'error';
-/** `nomatch`: recognition ended without understanding anything (silence, noise). */
-export type AsrStatus = 'idle' | 'unavailable' | 'listening' | 'done' | 'nomatch' | 'error';
-
-interface RecognitionResultEvent {
-  results: ArrayLike<ArrayLike<{ transcript: string }>>;
-}
-
-interface RecognitionLike {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  maxAlternatives: number;
-  onresult: ((event: RecognitionResultEvent) => void) | null;
-  onerror: ((event: { error?: string }) => void) | null;
-  onend: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-  abort?: () => void;
-}
-
-type RecognitionCtor = new () => RecognitionLike;
-
-interface SpeechWindow {
-  SpeechRecognition?: RecognitionCtor;
-  webkitSpeechRecognition?: RecognitionCtor;
-}
+/**
+ * Server-side analysis of the take. `checking` means the audio is on its way to
+ * the transcriber; `done` carries a transcript and a score; `nomatch` means the
+ * service heard no speech; `error` is a transport/service failure.
+ */
+export type AsrStatus = 'idle' | 'checking' | 'done' | 'nomatch' | 'error';
 
 const MIME_CANDIDATES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
-
-/** True when the browser offers speech recognition (Chrome, Edge, Safari; not Firefox). */
-export function isSpeechRecognitionSupported(): boolean {
-  if (typeof window === 'undefined') return false;
-  const speechWindow = window as unknown as SpeechWindow;
-  return Boolean(speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition);
-}
+/** Scoring takes are short: long enough for a phrase, short enough to upload fast. */
+const SCORING_MAX_SECONDS = 12;
+const MAX_UPLOAD_BYTES = 2_000_000;
+const ANALYZE_TIMEOUT_MS = 30_000;
 
 const canRecord = () => typeof window !== 'undefined' && typeof window.MediaRecorder !== 'undefined' && Boolean(navigator.mediaDevices?.getUserMedia);
 
-export function useRecorder(accent: Accent) {
+async function blobToBase64(blob: Blob): Promise<string> {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let binary = '';
+  const chunk = 0x8000;
+  for (let index = 0; index < bytes.length; index += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(index, index + chunk));
+  }
+  return btoa(binary);
+}
+
+async function readPayload(response: Response): Promise<Record<string, unknown> | null> {
+  try {
+    const value: unknown = await response.json();
+    return typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function useRecorder(_accent: Accent) {
   const [status, setStatusState] = useState<RecorderStatus>('idle');
   const [error, setError] = useState<string | null>(null);
   const [url, setUrl] = useState<string | null>(null);
@@ -51,6 +47,7 @@ export function useRecorder(accent: Accent) {
   const [transcript, setTranscript] = useState<string | null>(null);
   const [score, setScore] = useState<number | null>(null);
   const [asrStatus, setAsrStatus] = useState<AsrStatus>('idle');
+  const [asrError, setAsrError] = useState<string | null>(null);
 
   const statusRef = useRef<RecorderStatus>('idle');
   const recorderRef = useRef<MediaRecorder | null>(null);
@@ -59,12 +56,13 @@ export function useRecorder(accent: Accent) {
   const timerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
-  const recognitionRef = useRef<RecognitionLike | null>(null);
   const durationRef = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
+  const stopRef = useRef<() => void>(() => undefined);
   /**
    * Bumped by every start, reset and unmount. Callbacks of an older capture
-   * (onstop, recognition results, a late getUserMedia) compare their token and
-   * do nothing, so a discarded take can never leak into the next one.
+   * (onstop, a late getUserMedia, an in-flight transcription) compare their
+   * token and do nothing, so a discarded take can never leak into the next one.
    */
   const tokenRef = useRef(0);
   const disposedRef = useRef(false);
@@ -101,16 +99,6 @@ export function useRecorder(accent: Accent) {
         // Already stopped.
       }
     }
-    const recognition = recognitionRef.current;
-    recognitionRef.current = null;
-    if (recognition) {
-      try {
-        if (recognition.abort) recognition.abort();
-        else recognition.stop();
-      } catch {
-        // Already stopped.
-      }
-    }
     releaseCapture();
   }, [releaseCapture]);
 
@@ -120,6 +108,8 @@ export function useRecorder(accent: Accent) {
   }, []);
 
   const reset = useCallback(() => {
+    abortRef.current?.abort();
+    abortRef.current = null;
     discardCapture();
     revoke();
     setUrl(null);
@@ -130,47 +120,67 @@ export function useRecorder(accent: Accent) {
     setTranscript(null);
     setScore(null);
     setAsrStatus('idle');
+    setAsrError(null);
     durationRef.current = 0;
   }, [discardCapture, revoke, setStatus]);
 
-  const startRecognition = useCallback(
-    (target: string, token: number) => {
-      const speechWindow = window as unknown as SpeechWindow;
-      const Ctor = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition;
-      if (!Ctor) {
-        setAsrStatus('unavailable');
+  const analyzeTake = useCallback(
+    async (take: Blob, target: string, token: number) => {
+      setAsrStatus('checking');
+      setAsrError(null);
+      if (take.size > MAX_UPLOAD_BYTES) {
+        setAsrStatus('error');
+        setAsrError('La grabación es demasiado larga para analizarla. Graba una toma más corta.');
         return;
       }
+
+      const controller = new AbortController();
+      abortRef.current = controller;
+      let timedOut = false;
+      const timer = window.setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, ANALYZE_TIMEOUT_MS);
+
       try {
-        const recognition = new Ctor();
-        recognition.lang = accent;
-        recognition.continuous = false;
-        recognition.interimResults = false;
-        recognition.maxAlternatives = 1;
-        recognition.onresult = (event) => {
-          if (tokenRef.current !== token) return;
-          const text = event.results?.[0]?.[0]?.transcript ?? '';
-          if (!text) return;
-          setTranscript(text);
-          setScore(Math.round(speechSimilarity(text, target) * 100));
-          setAsrStatus('done');
-        };
-        recognition.onerror = (event) => {
-          if (tokenRef.current !== token) return;
-          setAsrStatus(event?.error === 'no-speech' || event?.error === 'aborted' ? 'nomatch' : 'error');
-        };
-        recognition.onend = () => {
-          if (tokenRef.current !== token) return;
-          setAsrStatus((current) => (current === 'listening' ? 'nomatch' : current));
-        };
-        recognitionRef.current = recognition;
-        setAsrStatus('listening');
-        recognition.start();
+        const audio = await blobToBase64(take);
+        if (tokenRef.current !== token) return;
+        const response = await fetch('/api/transcribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ audio, mediaType: take.type || 'audio/webm' }),
+          signal: controller.signal,
+        });
+        const payload = await readPayload(response);
+        if (tokenRef.current !== token) return;
+        if (!response.ok) {
+          const message = typeof payload?.message === 'string' ? payload.message : '';
+          setAsrStatus('error');
+          setAsrError(message || 'No pudimos analizar tu voz. Revisa tu conexión e intenta de nuevo.');
+          return;
+        }
+        const text = cleanTranscript(typeof payload?.text === 'string' ? payload.text : '');
+        if (!text) {
+          setAsrStatus('nomatch');
+          return;
+        }
+        setTranscript(text);
+        setScore(Math.round(speechSimilarity(text, target) * 100));
+        setAsrStatus('done');
       } catch {
+        if (tokenRef.current !== token) return;
         setAsrStatus('error');
+        setAsrError(
+          timedOut
+            ? 'El análisis tardó demasiado. Revisa tu conexión y graba otra toma.'
+            : 'No pudimos enviar tu grabación para analizarla. Revisa tu conexión e intenta de nuevo.',
+        );
+      } finally {
+        window.clearTimeout(timer);
+        if (abortRef.current === controller) abortRef.current = null;
       }
     },
-    [accent],
+    [],
   );
 
   const start = useCallback(
@@ -233,6 +243,7 @@ export function useRecorder(accent: Accent) {
           setUrl(nextUrl);
           setDuration(durationRef.current);
           setStatus('ready');
+          if (target) void analyzeTake(take, target, token);
         };
         recorder.start(120);
       } catch {
@@ -273,42 +284,38 @@ export function useRecorder(accent: Accent) {
       timerRef.current = window.setInterval(() => {
         durationRef.current += 0.1;
         setDuration(durationRef.current);
+        // A scoring take stops itself: 12 seconds is plenty for a word or phrase.
+        if (target && durationRef.current >= SCORING_MAX_SECONDS) stopRef.current();
       }, 100);
 
       setStatus('recording');
-      if (target) startRecognition(target, token);
     },
-    [releaseCapture, reset, setStatus, startRecognition],
+    [analyzeTake, releaseCapture, reset, setStatus],
   );
 
   const stop = useCallback(() => {
     const recorder = recorderRef.current;
     recorderRef.current = null;
     if (recorder && recorder.state !== 'inactive') {
-      // `onstop` flips the status to 'ready' once the blob and URL exist.
+      // `onstop` flips the status to 'ready' and starts the analysis.
       recorder.stop();
     } else if (statusRef.current === 'requesting') {
       // Permission still pending: cancel; the late stream is released on arrival.
       tokenRef.current += 1;
       setStatus('idle');
     }
-    const recognition = recognitionRef.current;
-    recognitionRef.current = null;
-    if (recognition) {
-      try {
-        // stop() (not abort) so the final result of this take still arrives.
-        recognition.stop();
-      } catch {
-        // Recognition may already be stopped.
-      }
-    }
     releaseCapture();
   }, [releaseCapture, setStatus]);
+
+  useEffect(() => {
+    stopRef.current = stop;
+  }, [stop]);
 
   useEffect(() => {
     disposedRef.current = false;
     return () => {
       disposedRef.current = true;
+      abortRef.current?.abort();
       discardCapture();
       revoke();
     };
@@ -324,6 +331,7 @@ export function useRecorder(accent: Accent) {
     transcript,
     score,
     asrStatus,
+    asrError,
     start,
     stop,
     reset,
