@@ -11,7 +11,7 @@
 .page--flashcards::before {
   content: '';
   position: absolute;
-  inset: -40px -30px auto;
+  inset: -40px 0 auto;
   height: 380px;
   z-index: -1;
   background:
