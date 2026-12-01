@@ -36,7 +36,10 @@ export function Landing({ onAccess, onAdmin, onPrivacy }: {
   return (
     <div className="ekio-landing">
       <header className="ekio-landing__header ekio-landing__wrap">
-        <BrandImagotipo className="ekio-landing__logo" />
+        <div className="ekio-landing__brand">
+          <BrandImagotipo className="ekio-landing__logo" />
+          <span lang="en">by World Connect Academy</span>
+        </div>
         <nav aria-label="Navegación principal">
           <a className="ekio-landing__nav-course" href="#recorrido">El recorrido</a>
           <button className="ekio-landing__button ekio-landing__button--outline" type="button" onClick={onAccess}>

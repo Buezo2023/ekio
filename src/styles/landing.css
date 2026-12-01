@@ -30,7 +30,20 @@
   border-bottom: 1px solid var(--landing-rule);
 }
 
-.ekio-landing__header .ekio-landing__logo { width: 6rem; height: auto; display: block; }
+.ekio-landing__brand {
+  display: grid;
+  justify-items: start;
+  gap: 0.15rem;
+}
+
+.ekio-landing__brand .ekio-landing__logo { width: 6rem; height: auto; display: block; }
+.ekio-landing__brand span {
+  color: var(--landing-muted);
+  font-size: 0.72rem;
+  font-weight: 520;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
 .ekio-landing a { color: inherit; text-underline-offset: 0.27em; }
 .ekio-landing__nav-course { font-weight: 650; font-size: 0.9rem; }
 
