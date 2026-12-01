@@ -6,8 +6,8 @@ import type { Accent } from '../types';
 import '../styles/landing.css';
 
 const EXAMPLES = [
-  { word: 'ship', ipa: '/ʃɪp/', meaning: 'barco', waveform: 'M0 32h24l6-3 5 11 5-22 5 30 5-36 6 43 5-45 5 38 5-27 5 15 6-8 5 4 6-1 6 2 6-8 5 13 6-19 5 22 6-15 6 6h33' },
-  { word: 'sheep', ipa: '/ʃiːp/', meaning: 'oveja', waveform: 'M0 32h17l5-2 5 8 5-15 5 24 5-34 5 43 5-49 5 47 5-43 5 40 5-34 5 28 5-23 5 19 6-14 5 11 5-9 6 8 5-5 6 3 6-1h35' },
+  { word: 'ship', ipa: '/ʃɪp/', meaning: 'barco', vowel: '/ɪ/' },
+  { word: 'sheep', ipa: '/ʃiːp/', meaning: 'oveja', vowel: '/iː/' },
 ] as const;
 
 export function Landing({ onAccess, onAdmin, onPrivacy }: {
@@ -65,14 +65,18 @@ export function Landing({ onAccess, onAdmin, onPrivacy }: {
           <section id="muestra" className="ekio-landing__studio" aria-labelledby="ekio-sample-title">
             <div className="ekio-landing__studio-top ekio-landing__label"><span><i /> Muestra de audio</span><span>01 / Vocales</span></div>
             <h2 id="ekio-sample-title">Una vocal.<br />Dos palabras.</h2>
-            <p>Escúchalas y nota cómo cambia el sonido <span lang="en">«i»</span>.</p>
+            <p>Toca cada tarjeta y escucha la diferencia.</p>
             <div className="ekio-landing__tracks">
-              {EXAMPLES.map(({ word, ipa, meaning, waveform }) => (
-                <button key={word} type="button" className="ekio-landing__track" aria-label={`${activeWord === word ? 'Detener' : 'Escuchar'} ${word}, ${meaning}`} onClick={() => playSample(word)}>
-                  <span className="ekio-landing__play">{activeWord === word ? <Square size={15} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}</span>
-                  <span><strong lang="en">{word}</strong><small>{meaning}</small></span>
-                  <svg viewBox="0 0 160 64" className="ekio-landing__wave" aria-hidden="true"><path d={waveform} /></svg>
-                  <span className="ipa">{ipa}</span>
+              {EXAMPLES.map(({ word, ipa, meaning, vowel }) => (
+                <button key={word} type="button" className="ekio-landing__track" data-playing={activeWord === word} aria-label={`${activeWord === word ? 'Detener' : 'Escuchar'} ${word}, ${meaning}`} onClick={() => playSample(word)}>
+                  <span className="ekio-landing__track-art" aria-hidden="true">
+                    <span className="ekio-landing__vowel ipa">{vowel}</span>
+                    <img src={`/img/book/${word}.webp`} alt="" width={224} height={166} />
+                  </span>
+                  <span className="ekio-landing__track-caption">
+                    <span><strong lang="en">{word}</strong><small>{meaning} <span className="ipa">{ipa}</span></small></span>
+                    <span className="ekio-landing__play">{activeWord === word ? <Square size={15} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}</span>
+                  </span>
                 </button>
               ))}
             </div>
@@ -92,9 +96,24 @@ export function Landing({ onAccess, onAdmin, onPrivacy }: {
               <h2 id="ekio-path-title">De tu primer sonido a tu proyecto final.</h2>
             </div>
             <ol>
-              <li><span className="ekio-landing__label">01—06 / El oído</span><h3>Afina el oído</h3><p>Articulación, vocales y contrastes que cambian lo que dices.</p></li>
-              <li><span className="ekio-landing__label">07—09 / La boca</span><h3>Entrena la boca</h3><p>Practica consonantes y sonidos finales con ejemplos breves.</p></li>
-              <li><span className="ekio-landing__label">10—12 / La voz</span><h3>Conecta tu voz</h3><p>Trabaja ritmo y entonación; compara tu diagnóstico con tu proyecto final.</p></li>
+              <li>
+                <div className="ekio-landing__path-art" aria-hidden="true">
+                  <span className="ipa">/æ/</span>
+                  <img src="/img/book/headphones.webp" alt="" width={120} height={120} loading="lazy" />
+                </div>
+                <span className="ekio-landing__label">01—06 / El oído</span><h3>Afina el oído</h3><p>Articulación, vocales y contrastes que cambian lo que dices.</p>
+              </li>
+              <li>
+                <div className="ekio-landing__path-art ekio-landing__path-art--letters" aria-hidden="true"><span>th</span><span>sh</span><span>ch</span></div>
+                <span className="ekio-landing__label">07—09 / La boca</span><h3>Entrena la boca</h3><p>Practica consonantes y sonidos finales con ejemplos breves.</p>
+              </li>
+              <li>
+                <div className="ekio-landing__path-art" aria-hidden="true">
+                  <svg viewBox="0 0 150 50"><path d="M2 30h19l7-13 8 24 9-39 9 44 9-33 10 17h16l9-10 8 20 8-35 9 37 10-12h15" /></svg>
+                  <img src="/img/book/microphone.webp" alt="" width={120} height={120} loading="lazy" />
+                </div>
+                <span className="ekio-landing__label">10—12 / La voz</span><h3>Conecta tu voz</h3><p>Trabaja ritmo y entonación; compara tu diagnóstico con tu proyecto final.</p>
+              </li>
             </ol>
           </div>
         </section>
