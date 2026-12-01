@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pronunciationHint, speechSimilarity } from '../src/lib/pronunciation.ts';
+import { cleanTranscript, pronunciationHint, speechSimilarity } from '../src/lib/pronunciation.ts';
 
 /** A spoken answer is marked correct at 60 or more (Lesson, Lab, Arcade). */
 const PASS = 60;
@@ -45,6 +45,12 @@ test('a consonant slip stays forgiving; phrases earn partial credit', () => {
   const phrase = score('I see the sheep', 'I see the ship');
   assert.ok(phrase >= PASS && phrase < 100, String(phrase));
   assert.ok(score('hello world', 'goodbye everyone') < 40);
+});
+
+test('provider event tags do not count as words', () => {
+  assert.equal(cleanTranscript('  [laughs]  leaf [noise] '), 'leaf');
+  assert.equal(score('[laughs] leaf', 'leaf'), 100);
+  assert.equal(cleanTranscript('I have got to go.'), 'I have got to go.');
 });
 
 test('hints name the vowel only when exactly one vowel slipped', () => {

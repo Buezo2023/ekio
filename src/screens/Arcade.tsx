@@ -4,7 +4,7 @@ import type { GameId, Pair, Word } from '../types';
 import { useApp } from '../context/AppContext';
 import { ALL_PAIRS, ALL_WORDS } from '../data/curriculum';
 import { spokenWord } from '../lib/engine';
-import { isSpeechRecognitionSupported, useRecorder } from '../lib/recorder';
+import { useRecorder } from '../lib/recorder';
 import { pronunciationHint } from '../lib/pronunciation';
 import { haptic } from '../lib/haptics';
 import { normalizeText, pick, shuffle, uniqueBy } from '../lib/utils';
@@ -404,8 +404,8 @@ function drawKaraoke(): Word[] {
 const formatTime = (seconds: number) => `0:${String(Math.floor(seconds)).padStart(2, '0')}`;
 
 interface KaraokeVerdict {
-  /** Recognition score, or null for a self-assessment. */
-  score: number | null;
+  /** Server transcription score, 0..100. */
+  score: number;
   pass: boolean;
   hint: string | null;
 }
@@ -413,42 +413,30 @@ interface KaraokeVerdict {
 export function KaraokeGame({ onComplete, onExit }: { onComplete: () => void; onExit: () => void }) {
   const { state, speak, cue } = useApp();
   const recorder = useRecorder(state.profile.accent);
-  const [recognition] = useState(isSpeechRecognitionSupported);
   const [items, setItems] = useState<Word[]>(() => drawKaraoke());
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [verdict, setVerdict] = useState<KaraokeVerdict | null>(null);
-  const [selfRating, setSelfRating] = useState(false);
 
   const item = items[index];
   const done = index >= items.length;
 
-  // Score the take once recognition answers; fall back to self-assessment when
-  // it can't (unsupported, no result, error) or when the microphone failed.
+  // The server transcribes the take; there is no self-assessment path.
   useEffect(() => {
-    if (!item || verdict || selfRating) return;
-    if (recorder.status === 'error') {
-      setSelfRating(true);
-      return;
-    }
-    if (recorder.status !== 'ready') return;
-    if (recorder.score !== null) {
-      const pass = recorder.score >= KARAOKE_PASS;
-      setScore((current) => current + (pass ? 15 : recorder.score !== null && recorder.score >= 60 ? 8 : 0));
-      setVerdict({ score: recorder.score, pass, hint: pass ? null : pronunciationHint(recorder.transcript ?? '', bareWord(item)) });
-      cue(pass ? 'correct' : 'wrong');
-      haptic(pass ? 'success' : 'error', state.settings.haptics);
-      return;
-    }
-    if (!recognition || ['unavailable', 'nomatch', 'error', 'done'].includes(recorder.asrStatus)) setSelfRating(true);
-  }, [item, verdict, selfRating, recorder.status, recorder.score, recorder.transcript, recorder.asrStatus, recognition, cue, state.settings.haptics]);
+    if (!item || verdict) return;
+    if (recorder.status !== 'ready' || recorder.asrStatus !== 'done' || recorder.score === null) return;
+    const pass = recorder.score >= KARAOKE_PASS;
+    setScore((current) => current + (pass ? 15 : recorder.score !== null && recorder.score >= 60 ? 8 : 0));
+    setVerdict({ score: recorder.score, pass, hint: pass ? null : pronunciationHint(recorder.transcript ?? '', bareWord(item)) });
+    cue(pass ? 'correct' : 'wrong');
+    haptic(pass ? 'success' : 'error', state.settings.haptics);
+  }, [item, verdict, recorder.status, recorder.score, recorder.transcript, recorder.asrStatus, cue, state.settings.haptics]);
 
   const restart = useCallback(() => {
     setItems(drawKaraoke());
     setIndex(0);
     setScore(0);
     setVerdict(null);
-    setSelfRating(false);
     recorder.reset();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -456,7 +444,6 @@ export function KaraokeGame({ onComplete, onExit }: { onComplete: () => void; on
   const next = () => {
     recorder.reset();
     setVerdict(null);
-    setSelfRating(false);
     setIndex((current) => current + 1);
     if (index + 1 >= items.length) onComplete();
   };
@@ -468,12 +455,6 @@ export function KaraokeGame({ onComplete, onExit }: { onComplete: () => void; on
     }
     cue('record');
     await recorder.start(item ? bareWord(item) : '');
-  };
-
-  const rateSelf = (clear: boolean) => {
-    setScore((current) => current + (clear ? 12 : 6));
-    setVerdict({ score: null, pass: clear, hint: null });
-    cue(clear ? 'correct' : 'wrong');
   };
 
   if (done) {
@@ -506,9 +487,7 @@ export function KaraokeGame({ onComplete, onExit }: { onComplete: () => void; on
           <span className="duelo-head__combo"><Flame size={14} aria-hidden="true" /> {score} pts</span>
         </div>
 
-        {!recognition && (
-          <p className="karaoke-note">Tu navegador no puntúa la pronunciación: grábate, escúchate y evalúate con honestidad.</p>
-        )}
+        <p className="karaoke-note">Graba la palabra: el sistema analiza el audio y te dice qué entendió. Sin autoevaluación.</p>
 
         <div className="karaoke-target">
           <div className="eyebrow">Palabra {index + 1}</div>
@@ -521,7 +500,7 @@ export function KaraokeGame({ onComplete, onExit }: { onComplete: () => void; on
           </div>
         </div>
 
-        {!verdict && !selfRating && (
+        {!verdict && (
           <div className={`recorder ${recorder.status === 'recording' ? 'is-recording' : ''} ${recorder.status === 'ready' ? 'is-ready' : ''} ${recorder.status === 'error' ? 'is-error' : ''}`}>
             <div className="recorder__visual">
               <div className="recorder__bars" aria-hidden="true">
@@ -545,27 +524,43 @@ export function KaraokeGame({ onComplete, onExit }: { onComplete: () => void; on
               {recorder.status === 'idle' && 'Toca el micrófono y di la palabra.'}
               {recorder.status === 'requesting' && 'Pidiendo permiso al micrófono…'}
               {recorder.status === 'recording' && 'Grabando. Di la palabra con calma.'}
-              {recorder.status === 'ready' && 'Analizando tu pronunciación…'}
+              {recorder.status === 'ready' && recorder.asrStatus === 'checking' && 'Analizando tu pronunciación…'}
+              {recorder.status === 'ready' && recorder.asrStatus === 'done' && 'Listo. Esto entendió el sistema.'}
+              {recorder.status === 'ready' && recorder.asrStatus === 'nomatch' && 'No detectamos voz. Graba otra toma.'}
+              {recorder.status === 'ready' && recorder.asrStatus === 'error' && 'No pudimos analizarla. Graba otra toma.'}
+              {recorder.status === 'ready' && recorder.asrStatus === 'idle' && 'Grabación lista.'}
               {recorder.status === 'error' && (recorder.error ?? 'No pudimos grabar.')}
             </div>
           </div>
         )}
 
-        {selfRating && !verdict && (
-          <div className="karaoke-self">
-            <p>
-              {recorder.status === 'error'
-                ? 'No pudimos usar el micrófono. Di la palabra en voz alta y evalúate:'
-                : 'Esta vez no hay puntuación automática. Evalúate con honestidad:'}
-            </p>
-            <div className="rating-row">
-              <button className="rating" onClick={() => rateSelf(true)}>
-                <span className="rating__dot rating__dot--2" aria-hidden="true" /> Claro
-              </button>
-              <button className="rating" onClick={() => rateSelf(false)}>
-                <span className="rating__dot rating__dot--1" aria-hidden="true" /> Casi
-              </button>
+        {!verdict && recorder.status === 'ready' && recorder.asrStatus === 'checking' && (
+          <div className="karaoke-analysis is-checking" role="status">
+            <span className="karaoke-analysis__pulse" aria-hidden="true"><i /><i /><i /><i /></span>
+            <p>Escuchando tu pronunciación…</p>
+          </div>
+        )}
+
+        {!verdict && recorder.status === 'ready' && (recorder.asrStatus === 'nomatch' || recorder.asrStatus === 'error') && (
+          <div className="karaoke-analysis is-error" role="status">
+            <div>
+              <span className="eyebrow">{recorder.asrStatus === 'nomatch' ? 'Sin voz detectada' : 'Análisis interrumpido'}</span>
+              <p>{recorder.asrError ?? (recorder.asrStatus === 'nomatch' ? 'Graba otra toma más cerca del micrófono.' : 'Revisa tu conexión y vuelve a intentar.')}</p>
             </div>
+            <div className="karaoke-analysis__actions">
+              <Button variant="soft" size="sm" icon={<RotateCcw size={14} />} onClick={() => recorder.reset()}>Otra toma</Button>
+              <button className="text-link" onClick={next}>Saltar</button>
+            </div>
+          </div>
+        )}
+
+        {!verdict && recorder.status === 'error' && (
+          <div className="karaoke-analysis is-error" role="status">
+            <div>
+              <span className="eyebrow">Micrófono no disponible</span>
+              <p>{recorder.error ?? 'No pudimos acceder al micrófono.'}</p>
+            </div>
+            <button className="text-link" onClick={next}>Saltar</button>
           </div>
         )}
 
@@ -573,7 +568,7 @@ export function KaraokeGame({ onComplete, onExit }: { onComplete: () => void; on
           <div className={`karaoke-verdict ${verdict.pass ? 'is-pass' : ''}`} role="status">
             <div className="karaoke-verdict__head">
               <strong>{verdict.pass ? 'Pronunciación clara' : 'Casi. Otra vez con más aire.'}</strong>
-              <span className={`score-pill ${verdict.pass ? 'is-correct' : ''}`}>{verdict.score !== null ? `${verdict.score}%` : 'Autoevaluación'}</span>
+              <span className={`score-pill ${verdict.pass ? 'is-correct' : ''}`}>{verdict.score}%</span>
             </div>
             {verdict.hint && <p className="karaoke-verdict__hint">{verdict.hint}</p>}
             <p className="karaoke-verdict__model">

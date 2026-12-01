@@ -75,7 +75,7 @@ export const WEEKLY_PLAN = [
 export const CONSENT = {
   title: 'Aviso sobre tus grabaciones',
   text:
-    'Tus grabaciones del Voice Lab se guardan solo en este dispositivo: ekio no las recibe de forma automática. Tú decides cuándo mostrarlas o compartirlas con tu instructor, en clase o descargando el archivo desde el Voice Lab.',
+    'Tus grabaciones largas del Voice Lab se guardan solo en este dispositivo: ekio no las recibe de forma automática. Las tomas cortas de pronunciación se envían para transcribirlas y no se almacenan. Tú decides cuándo mostrar o compartir tus grabaciones con tu instructor, en clase o descargando el archivo desde el Voice Lab.',
   uses: [
     'Tu práctica y tu evidencia de progreso',
     'Retroalimentación de tu instructor cuando tú se las compartas',
@@ -83,7 +83,7 @@ export const CONSENT = {
   ],
   forbidden: 'ekio no publicará tus grabaciones sin tu autorización por escrito.',
   speech:
-    'Algunas actividades usan el reconocimiento de voz de tu navegador para puntuar tu pronunciación. En Chrome y Edge, ese servicio envía el audio a los servidores de Google o Microsoft; en Safari puede procesarse en servidores de Apple. Si prefieres no usarlo, elige la autoevaluación.',
+    'Cuando grabas en el Laboratorio, el Karaoke o un ejercicio de pronunciación, el audio se envía a Vercel AI Gateway y se transcribe con ElevenLabs Scribe para compararlo con el modelo. Solo se usa para devolverte una puntuación y una pista de mejora; ekio no almacena ese audio en el servidor. No hay autoevaluación: la app te muestra lo que el sistema entendió.',
   minors: 'Si el estudiante es menor de 18 años, se requiere autorización de padre, madre o tutor legal.',
 };
 

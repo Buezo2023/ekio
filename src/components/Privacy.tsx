@@ -11,22 +11,24 @@ export function PrivacyContent() {
           Tu progreso (XP, unidades, palabras para repasar, ajustes) y los datos que escribas (nombre, cohorte, instructor, código de
           acceso) se guardan en el almacenamiento local de este navegador. Si activas tu acceso con una cuenta conectada a WCAHub,
           WCAHub recibe el código para validarlo y una copia del avance, como tu XP, unidades y número de sesiones. Tus grabaciones
-          del Voice Lab y del diagnóstico se guardan en la base de datos local del navegador.
+          largas del Voice Lab y del diagnóstico se guardan en la base de datos local del navegador.
         </p>
       </section>
       <section>
-        <h3>Reconocimiento de voz</h3>
+        <h3>Análisis de voz</h3>
         <p>
-          Algunas actividades (Laboratorio, Karaoke y ejercicios de pronunciación) usan el reconocimiento de voz de tu navegador para
-          convertir lo que dices en texto. En Chrome y Edge ese audio se envía a los servidores de Google o Microsoft; en Safari puede
-          procesarse en servidores de Apple. Si no quieres usarlo, elige la autoevaluación.
+          Cuando grabas en el Laboratorio, el Karaoke o un ejercicio de pronunciación, el audio se envía a Vercel AI Gateway, que lo
+          transcribe con ElevenLabs Scribe para comparar lo que dijiste con el modelo. Solo se usa para devolverte una puntuación y
+          una pista de mejora; ekio no almacena ese audio en el servidor. No hay autoevaluación: la app te muestra lo que el sistema
+          entendió. Si no quieres enviar tu voz, no uses esas actividades.
         </p>
       </section>
       <section>
         <h3>Tus grabaciones</h3>
         <p>
-          Sirven para tu práctica y como evidencia de tu progreso. Solo salen de tu dispositivo si tú las descargas o exportas para
-          compartirlas con tu instructor. {BOOK.institution} no las publicará sin tu autorización por escrito.
+          Las tomas cortas de pronunciación se envían temporalmente para transcribirlas y no se guardan en el servidor. Las
+          grabaciones largas del Voice Lab sirven como evidencia de tu progreso y solo salen de tu dispositivo si tú las descargas o
+          exportas para compartirlas con tu instructor. {BOOK.institution} no las publicará sin tu autorización por escrito.
         </p>
       </section>
       <section>

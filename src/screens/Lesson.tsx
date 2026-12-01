@@ -20,7 +20,7 @@ import type { Exercise, ExerciseResult, SessionConfig } from '../types';
 import { useApp } from '../context/AppContext';
 import { spokenWord } from '../lib/engine';
 import { SOUND_META } from '../data/curriculum';
-import { isSpeechRecognitionSupported, useRecorder } from '../lib/recorder';
+import { useRecorder } from '../lib/recorder';
 import { pronunciationHint } from '../lib/pronunciation';
 import { haptic } from '../lib/haptics';
 import { Button, Modal } from '../components/ui';
@@ -92,7 +92,6 @@ export function LessonScreen({
   const [hidden, setHidden] = useState<string[]>([]);
   const [hintsUsed, setHintsUsed] = useState(0);
   const [hintOpen, setHintOpen] = useState(false);
-  const [selfRating, setSelfRating] = useState<number | null>(null);
   const [exitOpen, setExitOpen] = useState(false);
   const [playingRecording, setPlayingRecording] = useState(false);
   const [timeLeft, setTimeLeft] = useState(BOSS_TIMER_SECONDS);
@@ -118,7 +117,6 @@ export function LessonScreen({
     setChecked(false);
     setHidden([]);
     setHintOpen(false);
-    setSelfRating(null);
     setPlayingRecording(false);
     recorder.reset();
     stopSpeech();
@@ -183,12 +181,12 @@ export function LessonScreen({
   const canCheck = useMemo(() => {
     if (!exercise || checked) return false;
     if (exercise.type === 'speak') {
-      // Without an automatic score (no recognition, or no result yet) the learner rates the take.
-      return selfRating !== null || (recorder.status === 'ready' && recorder.score !== null);
+      // The server must have heard the take and produced a score; no self-rating.
+      return recorder.status === 'ready' && recorder.asrStatus === 'done' && recorder.score !== null;
     }
     if (exercise.type === 'sentence') return selectedWords.length > 0;
     return Boolean(selected);
-  }, [checked, exercise, recorder.status, recorder.score, selected, selectedWords.length, selfRating]);
+  }, [checked, exercise, recorder.asrStatus, recorder.status, recorder.score, selected, selectedWords.length]);
 
   const speakModel = useCallback(
     (slow = false) => {
@@ -270,12 +268,10 @@ export function LessonScreen({
       correct = required.every((word) => chosen.includes(word)) && chosen.every((word) => required.includes(word));
       response = selectedWords.join(', ');
     } else if (exercise.type === 'speak') {
-      const score = recorder.score ?? (selfRating !== null ? selfRating * 50 : 0);
+      const score = recorder.score ?? 0;
       speakScore = score;
       correct = score >= 60;
-      response =
-        recorder.transcript ??
-        (selfRating === 2 ? 'Autoevaluado: claro' : selfRating === 1 ? 'Autoevaluado: casi' : 'Autoevaluado: otra vez');
+      response = recorder.transcript ?? 'Sin transcripción';
     } else {
       correct = selected === exercise.answer;
       response = exercise.options.find((option) => option.id === selected)?.label ?? '';
@@ -304,7 +300,6 @@ export function LessonScreen({
       { exerciseId: exercise.id, correct: false, xp: 0, skipped: true },
     ]);
     setChecked(true);
-    setSelfRating(0);
   };
 
   const next = () => {
@@ -400,8 +395,6 @@ export function LessonScreen({
             <SpeakExercise
               exercise={exercise}
               recorder={recorder}
-              selfRating={selfRating}
-              setSelfRating={setSelfRating}
               onRecord={toggleRecording}
               onPlayback={togglePlayback}
               playing={playingRecording}
@@ -576,10 +569,10 @@ export function LessonScreen({
             {exercise.type === 'speak' && (
               <div className="feedback__speak">
                 <div>
-                  <span className="eyebrow">Reconocimiento aproximado</span>
-                  <strong>{recorder.transcript ? `“${recorder.transcript}”` : 'Sin transcripción automática'}</strong>
+                  <span className="eyebrow">Lo que entendió el sistema</span>
+                  <strong>{recorder.transcript ? `“${recorder.transcript}”` : 'Sin voz detectada'}</strong>
                 </div>
-                <span className="score-pill">{recorder.score !== null ? `${recorder.score}%` : 'Tu oído'}</span>
+                <span className="score-pill">{recorder.score !== null ? `${recorder.score}%` : 'Sin análisis'}</span>
               </div>
             )}
             {speakHint && (
@@ -605,7 +598,13 @@ export function LessonScreen({
         {!checked && (
           <footer className="lesson-footer">
             {exercise.type === 'speak' && !canCheck && (
-              <span className="lesson-footer__note">Graba tu voz o evalúate para continuar.</span>
+              <span className="lesson-footer__note">
+                {recorder.asrStatus === 'checking'
+                  ? 'Analizando tu voz…'
+                  : recorder.asrStatus === 'nomatch' || recorder.asrStatus === 'error'
+                    ? 'No pudimos detectar tu voz. Graba otra toma.'
+                    : 'Graba tu voz para continuar.'}
+              </span>
             )}
             {exercise.type !== 'speak' && (
               <span className="lesson-footer__note">
@@ -752,8 +751,6 @@ function SentenceExercise({
 function SpeakExercise({
   exercise,
   recorder,
-  selfRating,
-  setSelfRating,
   onRecord,
   onPlayback,
   onCompare,
@@ -765,8 +762,6 @@ function SpeakExercise({
 }: {
   exercise: Exercise;
   recorder: ReturnType<typeof useRecorder>;
-  selfRating: number | null;
-  setSelfRating: (value: number | null) => void;
   onRecord: () => void;
   onPlayback: () => void;
   onCompare: () => void;
@@ -778,7 +773,6 @@ function SpeakExercise({
 }) {
   const { state, hasRecording } = useApp();
   const recorded = hasRecording(exercise.speakText ?? '');
-  const [recognition] = useState(isSpeechRecognitionSupported);
   return (
     <div className="speak-exercise">
       <div className="speak-model">
@@ -817,7 +811,11 @@ function SpeakExercise({
           {recorder.status === 'idle' && 'Toca el micrófono y repite el modelo.'}
           {recorder.status === 'requesting' && 'Pidiendo permiso al micrófono…'}
           {recorder.status === 'recording' && 'Grabando. Habla con calma y articula.'}
-          {recorder.status === 'ready' && 'Grabación lista. Escúchate y compara.'}
+          {recorder.status === 'ready' && recorder.asrStatus === 'checking' && 'Analizando lo que dijiste…'}
+          {recorder.status === 'ready' && recorder.asrStatus === 'done' && 'Listo. Esto entendió el sistema.'}
+          {recorder.status === 'ready' && recorder.asrStatus === 'nomatch' && 'No detectamos voz. Graba otra toma.'}
+          {recorder.status === 'ready' && recorder.asrStatus === 'error' && 'No pudimos analizar la toma. Intenta otra vez.'}
+          {recorder.status === 'ready' && recorder.asrStatus === 'idle' && 'Grabación lista. Escúchate y compara.'}
           {recorder.status === 'error' && (recorder.error ?? 'No pudimos grabar.')}
         </div>
         {recorder.url && (
@@ -829,7 +827,7 @@ function SpeakExercise({
             <button className="text-link" onClick={onCompare}>
               <Repeat size={13} /> Modelo, luego yo
             </button>
-            <button className="text-link" onClick={() => { recorder.reset(); setSelfRating(null); }}>
+            <button className="text-link" onClick={() => recorder.reset()}>
               <RotateCcw size={13} /> Otra toma
             </button>
           </div>
@@ -838,35 +836,54 @@ function SpeakExercise({
 
       <div className="speak-check">
         <div className="speak-check__head">
-          <span className="eyebrow">¿Cómo te escuchaste?</span>
+          <span className="eyebrow">Análisis automático</span>
           <span className="speak-check__note">
-            {!recognition || recorder.asrStatus === 'unavailable'
-              ? 'Tu navegador no puntúa la pronunciación. Escúchate, compara con el modelo y evalúate con honestidad.'
-              : recorder.transcript
-                ? `El reconocimiento entendió: “${recorder.transcript}”${recorder.score !== null ? ` · ${recorder.score}%` : ''}`
-                : recorder.asrStatus === 'nomatch' || recorder.asrStatus === 'error'
-                  ? 'El reconocimiento no te entendió esta vez. Evalúate tú o graba otra toma.'
-                  : 'Graba y compara con el modelo. Si no hay puntuación automática, evalúate tú.'}
+            {recorder.asrStatus === 'checking'
+              ? 'Escuchando tu toma y comparándola con el modelo…'
+              : recorder.asrStatus === 'done'
+                ? 'Esto fue lo que el sistema entendió. La puntuación compara sonidos, no acento.'
+                : recorder.asrStatus === 'nomatch'
+                  ? 'No detectamos voz en la toma. Acércate al micrófono y graba otra vez.'
+                  : recorder.asrStatus === 'error'
+                    ? (recorder.asrError ?? 'No pudimos analizar tu voz. Intenta de nuevo.')
+                    : 'Graba una toma corta; el sistema la revisa y te dice qué entendió.'}
           </span>
         </div>
-        <div className="rating-row" role="radiogroup" aria-label="¿Cómo te escuchaste?">
-          {[{ value: 2, label: 'Claro' }, { value: 1, label: 'Casi' }, { value: 0, label: 'Otra vez' }].map((rating) => (
-            <button
-              key={rating.value}
-              role="radio"
-              aria-checked={selfRating === rating.value}
-              className={`rating ${selfRating === rating.value ? 'is-active' : ''}`}
-              onClick={() => {
-                setSelfRating(rating.value);
-                if (rating.value === 0) recorder.reset();
-              }}
-              disabled={checked && rating.value === 0}
-            >
-              <span className={`rating__dot rating__dot--${rating.value}`} />
-              {rating.label}
+
+        {recorder.asrStatus === 'checking' && (
+          <div className="speak-analysis is-checking" role="status">
+            <span className="speak-analysis__pulse" aria-hidden="true"><i /><i /><i /><i /></span>
+            <div className="speak-analysis__copy">
+              <span>Analizando</span>
+              <strong>Un momento…</strong>
+            </div>
+          </div>
+        )}
+
+        {recorder.asrStatus === 'done' && (
+          <div className={`speak-analysis ${(recorder.score ?? 0) >= 60 ? 'is-clear' : 'is-soft'}`} role="status">
+            <div className="speak-analysis__copy">
+              <span>Entendimos</span>
+              <strong lang="en">“{recorder.transcript}”</strong>
+              <small>{recorder.score ?? 0}% de parecido con el modelo · {(recorder.score ?? 0) >= 60 ? 'voz clara' : 'sigue afinando'}</small>
+            </div>
+            <span className="score-pill">{recorder.score ?? 0}%</span>
+          </div>
+        )}
+
+        {(recorder.asrStatus === 'nomatch' || recorder.asrStatus === 'error') && (
+          <div className="speak-analysis is-empty" role="status">
+            <div className="speak-analysis__copy">
+              <span>{recorder.asrStatus === 'nomatch' ? 'Sin voz detectada' : 'Análisis interrumpido'}</span>
+              <strong>{recorder.asrStatus === 'nomatch' ? 'No te escuchamos esta vez.' : 'No pudimos revisar la toma.'}</strong>
+              <small>{recorder.asrError ?? (recorder.asrStatus === 'nomatch' ? 'Graba otra toma más cerca del micrófono.' : 'Revisa tu conexión y vuelve a intentar.')}</small>
+            </div>
+            <button className="text-link" onClick={() => recorder.reset()}>
+              <RotateCcw size={13} /> Otra toma
             </button>
-          ))}
-        </div>
+          </div>
+        )}
+
         <div className="speak-check__foot">
           {checked && (
             <span className={`score-pill ${correct ? 'is-correct' : ''}`}>

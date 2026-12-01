@@ -21,18 +21,19 @@ Modelo de pronunciación: **General American**, como las láminas del libro. La 
 
 ## Cómo funciona (y sus límites)
 
-Es una **aplicación local**: no hay servidor ni cuentas.
+Es una **aplicación que funciona en el navegador**. El progreso y las grabaciones largas viven en el dispositivo; la única llamada de voz va al endpoint propio de transcripción.
 
-- Todo el progreso vive en el navegador del estudiante (`localStorage`, clave `wca_phonics_state_v2`, con copia automática y punto de restauración antes de cada importación). Las grabaciones viven en IndexedDB.
-- **Las grabaciones no se envían a nadie.** El instructor las revisa en clase o a partir del archivo de respaldo que descarga el estudiante (Ajustes → Descargar respaldo, que incluye las grabaciones).
+- Todo el progreso vive en el navegador del estudiante (`localStorage`, clave `wca_phonics_state_v2`, con copia automática y punto de restauración antes de cada importación). Las grabaciones largas viven en IndexedDB.
+- **Las grabaciones largas no se envían a nadie.** El instructor las revisa en clase o a partir del archivo de respaldo que descarga el estudiante (Ajustes → Descargar respaldo, que incluye las grabaciones).
+- **Las tomas cortas de pronunciación sí se analizan en el servidor.** El Laboratorio, el Karaoke y los ejercicios de voz envían el audio a `/api/transcribe`, que lo reenvía a Vercel AI Gateway (ElevenLabs Scribe) y devuelve solo el texto. Ekio no almacena ese audio. No hay autoevaluación: la app muestra qué entendió el sistema y compara la transcripción con el modelo.
 - Si el estudiante borra los datos del navegador o cambia de dispositivo sin respaldo, pierde su progreso. La app recuerda hacer un respaldo y pide almacenamiento persistente al entrar.
 - El código de acceso es una **verificación contra errores de tipeo, no un candado**: el algoritmo viaja con la app. Un control real (códigos revocables, un solo uso) necesita un servidor.
 - Funciona sin conexión después de la primera visita (service worker en `public/sw.js`): la interfaz, las fuentes y cada clip ya escuchado quedan guardados.
-- El reconocimiento de voz depende del navegador (Chrome y Edge lo ofrecen; Safari y Firefox no siempre). Sin él, el estudiante se autoevalúa.
+- El análisis de pronunciación funciona en cualquier navegador con micrófono y MediaRecorder: la transcripción ocurre en el servidor, no en el navegador. Si el servicio no responde, la app pide otra toma; nunca pide al estudiante que se puntúe a sí mismo.
 
 ## Stack
 
-Vite 8 · React 19 · TypeScript · CSS plano · lucide-react. Sin router ni librería de estado. Fuentes autoalojadas (Figtree, Montserrat, Noto Sans; licencia SIL OFL) en `src/assets/fonts`: la app no hace ninguna petición a terceros.
+Vite 8 · React 19 · TypeScript · CSS plano · lucide-react. Sin router ni librería de estado. Fuentes autoalojadas (Figtree, Montserrat, Noto Sans; licencia SIL OFL) en `src/assets/fonts`. La interfaz y los audios del curso se sirven desde el mismo sitio; solo las tomas de pronunciación salen a Vercel AI Gateway para transcribirse.
 
 ## Comandos
 
@@ -55,7 +56,7 @@ Requiere Node 24 o superior.
 
 ## Despliegue
 
-`npm run build` genera un sitio estático en `dist/`. Cualquier hosting estático sirve; hay que respetar estas cabeceras (ya incluidas en `public/_headers` para Netlify y Cloudflare Pages, y en `vercel.json` para Vercel):
+`npm run build` genera un sitio estático en `dist/`. El análisis de voz necesita además la función serverless `api/transcribe.ts`; en Vercel se despliega automáticamente desde la carpeta `api/` y se autentica con el token OIDC del proyecto. En desarrollo local, ejecuta `vercel dev` o define `AI_GATEWAY_API_KEY` para que el endpoint funcione. Hay que respetar estas cabeceras (ya incluidas en `public/_headers` para Netlify y Cloudflare Pages, y en `vercel.json` para Vercel):
 
 - `Content-Security-Policy: default-src 'self'; …` (ver `public/_headers`): la app no carga nada de otros dominios.
 - `Permissions-Policy: microphone=(self)`: sin esto el Voice Lab no puede grabar.
@@ -94,7 +95,8 @@ No hace falta tocar el proyecto del Hub: cada app es un proyecto de Vercel indep
 - `src/data/book.ts` — método, rutas, consentimiento, diagnóstico, rúbrica, insignias y certificación.
 - `src/data/games.ts` — los 4 juegos (cuadrícula de la sopa, crucigrama, cartillas del bingo, ruta de la voz).
 - `src/lib/engine.ts` — constructor de ejercicios (20 tipos, incluidos contar sonidos, sílabas, con/sin voz, e muda, -ed, acento, énfasis, entonación, conexión y reducciones), XP, insignias, Voice Lab y juegos.
-- `src/lib/pronunciation.ts` — evaluador de lo que entendió el reconocimiento de voz (homófonos, fonemas, vocal equivocada).
+- `src/lib/pronunciation.ts` — evaluador de la transcripción del servidor (homófonos, fonemas, vocal equivocada) y limpieza de eventos del proveedor.
+- `api/transcribe.ts` — función de Vercel que transcribe una toma con AI Gateway; no guarda audio ni recibe la palabra objetivo.
 - `src/lib/access.ts` — validación y generación de códigos de acceso.
 - `src/lib/storage.ts`, `src/lib/backup.ts` — guardado, saneamiento de datos, respaldo e importación.
 - `src/lib/vault.ts` — bóveda IndexedDB de grabaciones.
