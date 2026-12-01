@@ -30,7 +30,8 @@ const GATEWAY_URL = 'https://ai-gateway.vercel.sh/v4/ai/transcription-model';
 const MODEL = process.env.TRANSCRIBE_MODEL?.trim() || 'elevenlabs/scribe-v2';
 /** ~2.1 MB of audio: a 12-second Opus take is a few dozen KB, so this is generous. */
 const MAX_AUDIO_BASE64 = 2_800_000;
-const MAX_REQUESTS_PER_MINUTE = 20;
+/** A classroom can share one public IP, so the burst is per-IP but generous. */
+const MAX_REQUESTS_PER_MINUTE = 60;
 const RATE_WINDOW_MS = 60_000;
 const UPSTREAM_TIMEOUT_MS = 25_000;
 
