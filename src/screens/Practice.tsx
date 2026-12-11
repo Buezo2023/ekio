@@ -209,14 +209,14 @@ export function PracticeScreen({
             <span className="flash-banner__ghost flash-banner__ghost--back" />
             <span className="flash-banner__ghost flash-banner__ghost--mid" />
             <span className="flash-banner__face">
-              <img src="/img/book/ship.webp" alt="" />
+              <img src="/img/vocab/ship.webp" alt="" />
             </span>
             <span className="flash-banner__timer"><Timer size={12} /> 3 s</span>
           </span>
           <span className="flash-banner__copy">
             <span className="eyebrow">Reto visual · sin escribir</span>
-            <strong>Mira. Adivina. Voltea.</strong>
-            <small>Una imagen, 3 segundos y la respuesta con su IPA y audio. Vocabulario a velocidad mental.</small>
+            <strong>What is this?</strong>
+            <small>Una foto, 3 segundos y la respuesta con su IPA y audio. Elige un tema o juega todo mezclado.</small>
           </span>
           <span className="flash-banner__cta">
             Jugar <ChevronRight size={16} />

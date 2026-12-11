@@ -17,7 +17,7 @@ Modelo de pronunciación: **General American**, como las láminas del libro. La 
 - **Póster central · los 44 sonidos** (p. 110–111): 24 consonantes y 20 vocales (cortas, largas, diptongos y con R). /ɚ/ aparece dentro de la ficha de /ɝ/. Cada ficha reproduce su audio y abre su práctica.
 - **Juegos**: Sopa de sonidos (p. 59), Crucigrama fónico (p. 109), Bingo de sonidos (p. 157) y Ruta de la voz (p. 201), con las cuadrículas, cartillas y consignas del libro.
 - **Ruta de certificación** (p. 202): los 7 requisitos con su estado.
-- **Audio del curso** pre-renderizado para todas las palabras, frases, diálogos y consignas (540 textos × 2 acentos). Es **audio sintético** (voces neuronales de Microsoft generadas con edge-tts), no grabaciones de personas: en la interfaz se llama "audio del curso" o "voz modelo".
+- **Audio del curso** pre-renderizado para todas las palabras, frases, diálogos y consignas (565 textos × 2 acentos). Es **audio sintético** (ocho voces generadas con ElevenLabs `eleven_v4`: cuatro por acento), no grabaciones de personas: en la interfaz se llama "audio del curso" o "voz modelo".
 
 ## Cómo funciona (y sus límites)
 
@@ -47,12 +47,30 @@ npm run lint
 npm run sessions:check   # construye miles de sesiones y falla ante un ejercicio roto
 npm run pronunciation:check   # fija el comportamiento del evaluador de pronunciación
 npm run codes -- 30 2026-A    # genera 30 códigos de acceso para una cohorte (CSV)
-npm run audio:build      # actualiza el manifiesto y renderiza los clips que falten (edge-tts, incremental)
+npm run audio:build      # actualiza el manifiesto y lista los clips que falten (el render se hace en ElevenLabs; ver "Audio del curso")
 npm run audio:check      # verifica, sin escribir, que el manifiesto esté al día y no falte ningún clip
 npm run audio:coverage   # audita que todo ejercicio posible tenga su audio
 ```
 
 Requiere Node 24 o superior.
+
+## Audio del curso
+
+El manifiesto (`scripts/audio-manifest.json` y `src/data/audio-manifest.ts`) lista cada texto que la app puede decir y le asigna un narrador. Reparto de voces: palabras con dos voces ancla por acento y frases con las cuatro.
+
+| Acento | Voces (en orden de reparto) |
+| --- | --- |
+| US | Bella, Christian, Matilda, Bill |
+| GB | Alice, Daniel, Lily, Adam |
+
+Cada clip debe existir en `public/audio/us/<slug>.mp3` y `public/audio/gb/<slug>.mp3` (CI lo exige con `npm run audio:check`). Para añadir o cambiar textos:
+
+1. `npm run audio:build` regenera el manifiesto e imprime cuántos clips faltan por acento.
+2. Agrupa los textos pendientes por voz en tandas de unos 30–40 elementos y genéralas en ElevenLabs con el modelo `eleven_v4`, separando los elementos con la etiqueta ` [long pause] `. Cada tanda es una sola locución; no repitas una generación para "reintentar" (se cobra de nuevo).
+3. Corta cada tanda en clips con `python3 -I scripts/audio-pack.py tanda.mp3 items.json public/audio/<acento>` (`items.json` es `[{"file": "<slug>", "text": "..."}]` en el orden hablado; un elemento puede llevar `"tempo": 0.9` para frenar solo esa frase). El script detecta los silencios, exige que el número de clips coincida con el de elementos, nivela a −19 LUFS y codifica mono a 80 kb/s.
+4. `npm run audio:check` y `npm run audio:coverage` confirman que no falta nada.
+
+Los cuatro textos con notación especial (`going to → gonna`, `turn on → tur‿non` y los diálogos con `[tu nombre]`) se narran con una versión hablada equivalente (p. ej. "Alex" en lugar de `[tu nombre]`).
 
 ## Despliegue
 
@@ -84,7 +102,7 @@ No hace falta tocar el proyecto del Hub: cada app es un proyecto de Vercel indep
 
 ## Pendiente del propietario antes de abrir al público
 
-- **Licencia del audio**: los clips se generaron con edge-tts (voces neuronales de Microsoft). Confirmar que el uso comercial está permitido o regenerarlos con un servicio con licencia (Azure Speech, por ejemplo) con `npm run audio:build -- --force` tras cambiar el reparto de voces.
+- **Licencia del audio**: los clips se generaron con ElevenLabs (`eleven_v4`). Confirmar que el plan de la cuenta permite el uso comercial y que cada voz de la biblioteca usada (Christian, Bill, Adam y las demás del reparto) también lo permite; si no, sustituirla por otra y volver a renderizar solo sus tandas.
 - **Términos de uso y aviso de privacidad** revisados por un abogado (el texto de privacidad de la app describe el funcionamiento local, pero no sustituye un documento legal).
 - **Derechos del contenido** "Basado en Fonética del Inglés para Hispanohablantes" (créditos en Ajustes).
 - **Control de acceso real** (opcional): requiere un servidor que valide y revoque códigos.

@@ -3,8 +3,8 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  Eye,
   Flame,
+  LayoutGrid,
   RotateCcw,
   Sparkles,
   Timer,
@@ -13,7 +13,13 @@ import {
   Zap,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { FLASHCARDS, FLASHCARD_ROUND, type Flashcard } from '../data/flashcards';
+import {
+  FLASHCARDS,
+  FLASHCARD_CATEGORY_LIST,
+  FLASHCARD_ROUND,
+  type Flashcard,
+  type FlashcardCategory,
+} from '../data/flashcards';
 import { commitFlashcards, type FlashcardResult, spokenWord } from '../lib/engine';
 import { haptic } from '../lib/haptics';
 import { shuffle } from '../lib/utils';
@@ -21,10 +27,16 @@ import { Badge, Button, Card } from '../components/ui';
 import { PageHeader } from '../components/shell';
 import { Conny } from '../components/brand';
 
-type Phase = 'think' | 'reveal' | 'done';
+type Phase = 'pick' | 'think' | 'reveal' | 'done';
 
-/** How long the learner gets to name the picture before the answer flips over. */
+/** Id del modo "Mixto": palabras de todos los temas. */
+const MIX = 'mix';
+const MIX_PREVIEW = ['cat', 'pizza', 'bike', 'flower'] as const;
+
+/** How long the learner gets to name the picture before the answer shows up. */
 const THINK_MS = 3_000;
+/** If a photo never arrives (offline, blocked) the clock starts anyway after this long. */
+const IMAGE_PATIENCE_MS = 4_500;
 const RING_RADIUS = 50;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
 
@@ -32,54 +44,73 @@ interface RoundWord extends Flashcard {
   known: boolean | null;
 }
 
-function drawRound(): RoundWord[] {
-  return shuffle(FLASHCARDS)
-    .slice(0, FLASHCARD_ROUND)
-    .map((card) => ({ ...card, known: null }));
+/** Shuffled deck where two photos of the same theme rarely sit next to each other. */
+function spreadCategories(cards: Flashcard[]): Flashcard[] {
+  const pool = [...cards];
+  const out: Flashcard[] = [];
+  while (pool.length) {
+    const last = out[out.length - 1]?.category;
+    const at = pool.findIndex((card) => card.category !== last);
+    out.push(...pool.splice(at === -1 ? 0 : at, 1));
+  }
+  return out;
 }
 
-/** Decorative sound rings behind the illustration. */
-function FlashBurst() {
-  return (
-    <svg className="flash-burst" viewBox="0 0 260 260" aria-hidden="true">
-      <circle cx="130" cy="130" r="112" />
-      <circle cx="130" cy="130" r="86" />
-      <circle cx="130" cy="130" r="60" />
-      <path d="M130 8v18M130 234v18M8 130h18M234 130h18" />
-      <path d="m42 42 13 13M205 205l13 13M218 42l-13 13M55 205l-13 13" />
-      <circle className="flash-burst__dot" cx="205" cy="58" r="5" />
-      <circle className="flash-burst__dot" cx="54" cy="194" r="4" />
-    </svg>
-  );
+function drawRound(categoryId: string): RoundWord[] {
+  const pool = categoryId === MIX ? FLASHCARDS : FLASHCARDS.filter((card) => card.category === categoryId);
+  const ordered = categoryId === MIX ? spreadCategories(shuffle(pool)) : shuffle(pool);
+  return ordered.slice(0, FLASHCARD_ROUND).map((card) => ({ ...card, known: null }));
 }
+
+const categoryLabel = (id: string): FlashcardCategory | undefined =>
+  FLASHCARD_CATEGORY_LIST.find((category) => category.id === id);
 
 export function FlashcardsScreen({ onExit }: { onExit: () => void }) {
   const { state, setState, speak, stopSpeech, toast } = useApp();
-  const [deck, setDeck] = useState<RoundWord[]>(() => drawRound());
+  const [phase, setPhase] = useState<Phase>('pick');
+  const [categoryId, setCategoryId] = useState<string>(MIX);
+  const [deck, setDeck] = useState<RoundWord[]>([]);
   const [index, setIndex] = useState(0);
-  const [phase, setPhase] = useState<Phase>('think');
+  const [ready, setReady] = useState(false);
   const [remaining, setRemaining] = useState(THINK_MS);
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
   const [earnedXp, setEarnedXp] = useState(0);
   const startedAt = useRef(0);
   const answering = useRef(false);
-
-  useEffect(() => {
-    startedAt.current = Date.now();
-  }, []);
+  const photo = useRef<HTMLImageElement>(null);
 
   const card = deck[index];
   const total = deck.length;
   const knownCount = deck.filter((item) => item.known === true).length;
-  const answered = deck.filter((item) => item.known !== null).length;
   const skin = state.inventory.skin;
   const pct = Math.max(0, Math.min(1, remaining / THINK_MS));
   const countdown = Math.max(1, Math.ceil(remaining / 1000));
+  const playing = phase === 'think' || phase === 'reveal';
+  const theme = categoryId === MIX ? null : categoryLabel(categoryId);
 
-  // The three-second clock only runs while the picture is showing.
+  // Every photo of the round is requested up front, so the next card shows instantly.
   useEffect(() => {
-    if (phase !== 'think' || !card) return;
+    for (const item of deck) {
+      const preload = new Image();
+      preload.decoding = 'async';
+      preload.src = item.image;
+    }
+  }, [deck]);
+
+  // A new card starts "not ready": the clock only runs once its photo is on screen.
+  useEffect(() => {
+    if (!playing || !card) return;
+    setReady(false);
+    const img = photo.current;
+    if (img?.complete && img.naturalWidth > 0) setReady(true);
+    const patience = window.setTimeout(() => setReady(true), IMAGE_PATIENCE_MS);
+    return () => window.clearTimeout(patience);
+  }, [index, playing, card?.word]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The three-second clock (3 · 2 · 1) runs only while the photo is showing and the answer hidden.
+  useEffect(() => {
+    if (phase !== 'think' || !card || !ready) return;
     const started = performance.now();
     let frame = 0;
     const tick = () => {
@@ -93,19 +124,39 @@ export function FlashcardsScreen({ onExit }: { onExit: () => void }) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [phase, index, card]);
+  }, [phase, index, card, ready]);
 
   // A new card unlocks the self-check buttons.
   useEffect(() => {
     answering.current = false;
   }, [index, phase]);
 
-  /** Reveal: let the recording land with the written word. */
+  /** Reveal: let the recording land together with the written word. */
   useEffect(() => {
     if (phase !== 'reveal' || !card) return;
     speak(spokenWord(card));
     return () => stopSpeech();
   }, [phase, index]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const startRound = (id: string) => {
+    stopSpeech();
+    startedAt.current = Date.now();
+    setCategoryId(id);
+    setDeck(drawRound(id));
+    setEarnedXp(0);
+    setCombo(0);
+    setBestCombo(0);
+    setIndex(0);
+    setReady(false);
+    setRemaining(THINK_MS);
+    setPhase('think');
+  };
+
+  const backToPick = () => {
+    stopSpeech();
+    haptic('tap', state.settings.haptics);
+    setPhase('pick');
+  };
 
   const finishRound = (nextDeck: RoundWord[]) => {
     const results: FlashcardResult[] = nextDeck.map((item) => ({
@@ -136,28 +187,78 @@ export function FlashcardsScreen({ onExit }: { onExit: () => void }) {
       finishRound(nextDeck);
     } else {
       setIndex(index + 1);
-      setPhase('think');
+      setReady(false);
       setRemaining(THINK_MS);
+      setPhase('think');
     }
   };
 
-  const reveal = () => {
-    if (phase !== 'think') return;
-    stopSpeech();
-    haptic('tap', state.settings.haptics);
-    setPhase('reveal');
-  };
+  // ← no la tenía · → la tenía (solo cuando la respuesta ya está a la vista).
+  useEffect(() => {
+    if (phase !== 'reveal') return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key === 'ArrowRight') answer(true);
+      else if (event.key === 'ArrowLeft') answer(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const restart = () => {
-    startedAt.current = Date.now();
-    setDeck(drawRound());
-    setEarnedXp(0);
-    setCombo(0);
-    setBestCombo(0);
-    setIndex(0);
-    setPhase('think');
-    setRemaining(THINK_MS);
-  };
+  if (phase === 'pick') {
+    return (
+      <div className="page page--flashcards page--flashcards-pick">
+        <header className="flash-top">
+          <button className="flash-back" onClick={onExit}>
+            <ArrowLeft size={15} aria-hidden="true" /> Práctica
+          </button>
+        </header>
+        <PageHeader
+          eyebrow="Vocabulario visual · 3 segundos"
+          title={<>What is <em>this?</em></>}
+          description="Elige un tema o juega todo mezclado. Verás una foto, tendrás 3 segundos para pensar la palabra en inglés y después aparecerá la respuesta."
+        />
+        <ul className="flash-pick">
+          <li>
+            <button
+              className="flash-tile flash-tile--mix"
+              onClick={() => startRound(MIX)}
+              aria-label={`Mix, todo mezclado, ${FLASHCARDS.length} palabras`}
+            >
+              <span className="flash-tile__art flash-tile__art--mix" aria-hidden="true">
+                {MIX_PREVIEW.map((word) => (
+                  <img key={word} src={`/img/vocab/${word}.webp`} alt="" loading="lazy" decoding="async" />
+                ))}
+              </span>
+              <span className="flash-tile__copy">
+                <strong lang="en">Mix</strong>
+                <small>Todo mezclado</small>
+              </span>
+              <span className="flash-tile__count">{FLASHCARDS.length}</span>
+            </button>
+          </li>
+          {FLASHCARD_CATEGORY_LIST.map((category) => (
+            <li key={category.id}>
+              <button
+                className="flash-tile"
+                onClick={() => startRound(category.id)}
+                aria-label={`${category.en}, ${category.es}, ${category.count} palabras`}
+              >
+                <span className="flash-tile__art" aria-hidden="true">
+                  <img src={category.cover} alt="" loading="lazy" decoding="async" />
+                </span>
+                <span className="flash-tile__copy">
+                  <strong lang="en">{category.en}</strong>
+                  <small>{category.es}</small>
+                </span>
+                <span className="flash-tile__count">{category.count}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
 
   if (phase === 'done') {
     const accuracy = total ? Math.round((knownCount / total) * 100) : 0;
@@ -184,8 +285,11 @@ export function FlashcardsScreen({ onExit }: { onExit: () => void }) {
             <Badge tone="gold"><Flame size={13} /> racha {bestCombo}</Badge>
           </div>
           <div className="flash-summary__actions">
-            <Button variant="soft" icon={<RotateCcw size={16} />} onClick={restart}>Otra ronda</Button>
-            <Button variant="primary" iconRight={<ArrowRight size={16} />} onClick={onExit}>Volver a Práctica</Button>
+            <Button variant="primary" icon={<RotateCcw size={16} />} onClick={() => startRound(categoryId)}>
+              Otra ronda{theme ? ` de ${theme.en.toLowerCase()}` : ''}
+            </Button>
+            <Button variant="soft" icon={<LayoutGrid size={16} />} onClick={backToPick}>Cambiar tema</Button>
+            <Button variant="soft" iconRight={<ArrowRight size={16} />} onClick={onExit}>Volver a Práctica</Button>
           </div>
         </Card>
       </div>
@@ -194,14 +298,18 @@ export function FlashcardsScreen({ onExit }: { onExit: () => void }) {
 
   if (!card) return null;
 
+  const cardTheme = categoryLabel(card.category);
+
   return (
     <div className="page page--flashcards page--flashcards-play">
       <header className="flash-top">
-        <button className="flash-back" onClick={onExit}>
-          <ArrowLeft size={15} aria-hidden="true" /> Práctica
+        <button className="flash-back" onClick={backToPick}>
+          <ArrowLeft size={15} aria-hidden="true" /> Temas
         </button>
         <div className="flash-top__center">
-          <span className="flash-top__label">Tarjeta {index + 1} de {total}</span>
+          <span className="flash-top__label">
+            {theme ? theme.en : 'Mix'} · {index + 1} de {total}
+          </span>
           <div className="flash-dots" aria-hidden="true">
             {deck.map((item, i) => (
               <span
@@ -224,63 +332,69 @@ export function FlashcardsScreen({ onExit }: { onExit: () => void }) {
 
           <article className={`flash-play ${phase === 'reveal' ? 'is-revealed' : ''} ${skin ? `flash-play--skin-${skin}` : ''}`}>
             <div className="flash-visual">
-              <FlashBurst />
-              <img
-                key={card.word}
-                src={card.image}
-                alt={phase === 'think' ? 'Ilustración de la palabra que debes adivinar' : `Ilustración: ${card.es}`}
-                loading="eager"
-                decoding="async"
-              />
-              <span className="flash-visual__unit">Unidad {card.units[0]?.replace('u', '') ?? '01'}</span>
-
-              {phase === 'think' && (
-                <div className="flash-count" aria-hidden="true">
-                  <svg viewBox="0 0 120 120">
-                    <circle className="flash-count__track" cx="60" cy="60" r={RING_RADIUS} />
-                    <circle
-                      className="flash-count__ring"
-                      cx="60"
-                      cy="60"
-                      r={RING_RADIUS}
-                      strokeDasharray={RING_LENGTH}
-                      strokeDashoffset={RING_LENGTH * (1 - pct)}
-                    />
-                  </svg>
-                  <strong>{countdown}</strong>
-                  <span>segundos</span>
+              <div className="flash-stage">
+                <div className={`flash-photo ${ready ? 'is-ready' : 'is-loading'}`}>
+                  <img
+                    key={card.word}
+                    ref={photo}
+                    src={card.image}
+                    alt={phase === 'think' ? 'Foto de la palabra que debes adivinar' : `Foto: ${card.word}`}
+                    width={800}
+                    height={600}
+                    loading="eager"
+                    decoding="async"
+                    onLoad={() => setReady(true)}
+                    onError={() => setReady(true)}
+                  />
                 </div>
-              )}
+                {cardTheme && <span className="flash-visual__cat" lang="en">{cardTheme.en}</span>}
 
-              {phase === 'reveal' && (
-                <div className="flash-reveal-tag">
-                  <Sparkles size={14} aria-hidden="true" /> Respuesta
-                </div>
-              )}
+                {phase === 'think' && (
+                  <div className="flash-count" aria-hidden="true">
+                    <svg viewBox="0 0 120 120">
+                      <circle className="flash-count__track" cx="60" cy="60" r={RING_RADIUS} />
+                      <circle
+                        className="flash-count__ring"
+                        cx="60"
+                        cy="60"
+                        r={RING_RADIUS}
+                        strokeDasharray={RING_LENGTH}
+                        strokeDashoffset={RING_LENGTH * (1 - pct)}
+                      />
+                    </svg>
+                    <strong>{countdown}</strong>
+                  </div>
+                )}
+
+                {phase === 'reveal' && (
+                  <div className="flash-reveal-tag">
+                    <Sparkles size={14} aria-hidden="true" /> Answer
+                  </div>
+                )}
+              </div>
             </div>
 
             <div className="flash-panel">
               {phase === 'think' ? (
                 <div className="flash-question">
-                  <span className="eyebrow">Piensa rápido</span>
-                  <h1>¿Qué es <em>esto?</em></h1>
-                  <p>
-                    Mira la imagen. Tienes <strong>3 segundos</strong> para decir la palabra en inglés,
-                    sin escribir nada.
+                  <span className="eyebrow">Piensa la palabra</span>
+                  <h1 lang="en">What is <em>this?</em></h1>
+                  <p className="flash-question__es">¿Qué es esto?</p>
+                  <p className="flash-question__hint">
+                    Mira la foto y di la palabra en inglés, en tu cabeza. La respuesta aparece sola
+                    cuando termine la cuenta.
                   </p>
                   <div className="flash-timerbar" aria-hidden="true">
                     <span style={{ width: `${pct * 100}%` }} />
                   </div>
-                  <div className="flash-question__foot">
-                    <span className="flash-question__tip"><Timer size={14} aria-hidden="true" /> Solo mira y recuerda</span>
-                    <button className="flash-reveal-btn" onClick={reveal}>
-                      <Eye size={16} aria-hidden="true" /> Mostrar respuesta
-                    </button>
-                  </div>
+                  <span className="flash-question__tip" role="status">
+                    <Timer size={14} aria-hidden="true" />
+                    {ready ? 'Piensa… no hay que escribir' : 'Cargando la foto…'}
+                  </span>
                 </div>
               ) : (
                 <div className="flash-answer" role="status" aria-live="polite">
-                  <span className="flash-answer__eyebrow">La palabra era</span>
+                  <span className="flash-answer__eyebrow">It’s a…</span>
                   <h1 lang="en">{card.word}</h1>
                   <div className="flash-answer__ipa">{card.ipa}</div>
                   <div className="flash-answer__meta">
@@ -292,10 +406,10 @@ export function FlashcardsScreen({ onExit }: { onExit: () => void }) {
                   <div className="flash-selfcheck">
                     <span>¿La tenías?</span>
                     <div className="flash-selfcheck__buttons">
-                      <button className="flash-selfcheck__no" onClick={() => answer(false)}>
+                      <button className="flash-selfcheck__no" onClick={() => answer(false)} aria-keyshortcuts="ArrowLeft">
                         <X size={16} aria-hidden="true" /> No
                       </button>
-                      <button className="flash-selfcheck__yes" onClick={() => answer(true)}>
+                      <button className="flash-selfcheck__yes" onClick={() => answer(true)} aria-keyshortcuts="ArrowRight">
                         <Check size={16} aria-hidden="true" /> Sí
                       </button>
                     </div>
@@ -305,28 +419,6 @@ export function FlashcardsScreen({ onExit }: { onExit: () => void }) {
             </div>
           </article>
         </div>
-
-        <aside className="flash-side" aria-label="Progreso de la ronda">
-          <div className="flash-side__combo">
-            <span className="flash-side__icon"><Flame size={18} aria-hidden="true" /></span>
-            <strong>{combo}</strong>
-            <span>aciertos seguidos</span>
-          </div>
-          <div className="flash-side__how">
-            <Timer size={18} aria-hidden="true" />
-            <strong>Cómo se juega</strong>
-            <p>Mira la imagen, di la palabra en tu cabeza y espera el volteo. Después sé honesto: ¿la tenías?</p>
-          </div>
-          <div className="flash-side__progress">
-            <div>
-              <span>Ronda</span>
-              <strong>{answered}/{total}</strong>
-            </div>
-            <div className="flash-side__bar">
-              <span style={{ width: `${(answered / total) * 100}%` }} />
-            </div>
-          </div>
-        </aside>
       </div>
     </div>
   );

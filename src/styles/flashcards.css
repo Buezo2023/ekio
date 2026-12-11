@@ -125,10 +125,7 @@
 /* ------------------------------------------------------------------ */
 
 .flash-arena {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 238px;
-  gap: 22px;
-  align-items: start;
+  display: block;
 }
 
 .flash-deck {
@@ -158,8 +155,8 @@
 .flash-play {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
-  min-height: 548px;
+  grid-template-columns: minmax(0, 1.28fr) minmax(300px, 0.72fr);
+  min-height: 500px;
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: 30px;
@@ -177,98 +174,72 @@
     0 46px 90px -42px rgba(31, 111, 135, 0.55);
 }
 
-/* Illustration side */
+/* Photo side */
 .flash-visual {
   position: relative;
   display: grid;
   place-items: center;
   min-height: 100%;
-  padding: 38px 34px;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 22% 16%, rgba(255, 187, 35, 0.24), transparent 27%),
-    radial-gradient(circle at 78% 82%, rgba(31, 111, 135, 0.18), transparent 34%),
-    linear-gradient(150deg, #e7f0f3 0%, #f8f8f8 56%, #fff3d6 100%);
+  padding: 42px 44px 38px;
+  background: #e7f0f3;
 }
 
-.flash-visual::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(21, 82, 102, 0.14) 1px, transparent 1px);
-  background-size: 18px 18px;
-  opacity: 0.38;
-  pointer-events: none;
+/* Photo + everything that sits on its corners (category, ring, answer tag). */
+.flash-stage {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
 }
 
-.flash-burst {
-  position: absolute;
-  width: 88%;
-  height: 88%;
-  color: rgba(21, 82, 102, 0.2);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  pointer-events: none;
-}
-
-.flash-burst circle { stroke-dasharray: 3 11; }
-.flash-burst .flash-burst__dot {
-  fill: var(--wca-gold);
-  stroke: none;
-}
-
-.flash-visual img {
+.flash-photo {
   position: relative;
   z-index: 1;
-  width: auto;
-  max-width: 76%;
-  max-height: 68%;
-  object-fit: contain;
-  filter: drop-shadow(0 20px 18px rgba(21, 82, 102, 0.18));
-  animation: flash-float 5.5s ease-in-out infinite;
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.25, 1), filter 0.45s ease;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 6px solid #fff;
+  border-radius: 24px;
+  background: #d7e6eb;
+  box-shadow: 0 26px 46px -28px rgba(12, 55, 71, 0.55);
 }
 
-.flash-play.is-revealed .flash-visual img {
-  animation: none;
-  transform: scale(1.05) rotate(-1.5deg);
-  filter: drop-shadow(0 24px 22px rgba(21, 82, 102, 0.24));
+.flash-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity 0.22s ease;
 }
 
-@keyframes flash-float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-9px) rotate(1.4deg); }
-}
+/* While the photo is still arriving the ring waits at 3. */
+.flash-photo.is-loading img { opacity: 0; }
 
-.flash-visual__unit {
+.flash-visual__cat {
   position: absolute;
-  top: 18px;
-  left: 20px;
-  z-index: 2;
-  padding: 5px 10px;
-  border: 1px solid rgba(21, 82, 102, 0.18);
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  color: var(--ink-3);
-  font-size: 9.5px;
+  background: rgba(12, 55, 71, 0.9);
+  color: #fff;
+  font-size: 10px;
   font-weight: 720;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  backdrop-filter: blur(6px);
 }
 
 /* Three-second ring */
 .flash-count {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: -22px;
+  right: -22px;
   z-index: 4;
   display: grid;
   place-items: center;
-  width: 94px;
-  height: 94px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   background: rgba(12, 55, 71, 0.94);
   color: var(--wca-gold);
@@ -297,26 +268,18 @@
 }
 
 .flash-count strong {
+  position: relative;
   font-family: var(--font-display);
-  font-size: 34px;
+  font-size: 40px;
   font-weight: 700;
-  line-height: 0.9;
+  line-height: 1;
   letter-spacing: -0.04em;
-}
-
-.flash-count span {
-  margin-top: -19px;
-  color: rgba(248, 248, 248, 0.68);
-  font-size: 7.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .flash-reveal-tag {
   position: absolute;
-  top: 18px;
-  right: 18px;
+  top: -14px;
+  right: -14px;
   z-index: 3;
   display: inline-flex;
   align-items: center;
@@ -348,6 +311,13 @@
   background: linear-gradient(180deg, #ffffff 0%, #fbfcfc 62%, #f4f8f9 100%);
 }
 
+.flash-question {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
 .flash-question h1,
 .flash-answer h1 {
   margin-top: 4px;
@@ -356,16 +326,20 @@
   letter-spacing: -0.035em;
 }
 
-.flash-question p {
+.flash-question h1 em { color: var(--teal-deep); }
+
+.flash-question__es {
+  margin-top: -2px;
+  color: var(--ink-3);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.flash-question__hint {
   max-width: 34ch;
   color: var(--ink-3);
   font-size: 13.5px;
   line-height: 1.6;
-}
-
-.flash-question p strong {
-  color: var(--ink);
-  font-weight: 760;
 }
 
 .flash-timerbar {
@@ -380,47 +354,17 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--wca-gold), #ffd777 60%, var(--wca-gold-deep));
+  background: var(--wca-gold);
   transition: width 0.09s linear;
-}
-
-.flash-question__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
 }
 
 .flash-question__tip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   color: var(--muted);
   font-size: 11.5px;
   font-weight: 600;
-}
-
-.flash-reveal-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 42px;
-  padding: 0 16px;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper-on-dark);
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.18s ease, background 0.18s ease;
-}
-
-.flash-reveal-btn:hover {
-  background: var(--wca-blue-deep);
-  transform: translateY(-1px);
 }
 
 .flash-answer {
@@ -551,130 +495,7 @@
   transform: translateY(-1px);
 }
 
-/* ------------------------------------------------------------------ */
-/*  Side rail                                                          */
-/* ------------------------------------------------------------------ */
-
-.flash-side {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  position: sticky;
-  top: 22px;
-}
-
-.flash-side__combo,
-.flash-side__how,
-.flash-side__progress {
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 16px 34px -30px rgba(21, 82, 102, 0.4);
-}
-
-.flash-side__combo {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 0 11px;
-  padding: 17px;
-  background:
-    radial-gradient(circle at 100% 0%, rgba(255, 187, 35, 0.2), transparent 52%),
-    var(--ink);
-  color: var(--paper-on-dark);
-}
-
-.flash-side__icon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: rgba(255, 187, 35, 0.16);
-  color: var(--wca-gold);
-}
-
-.flash-side__combo strong {
-  font-family: var(--font-display);
-  font-size: 30px;
-  line-height: 1;
-}
-
-.flash-side__combo > span:last-child {
-  grid-column: 2;
-  color: rgba(248, 248, 248, 0.64);
-  font-size: 10px;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-}
-
-.flash-side__how {
-  padding: 17px;
-  color: var(--ink-3);
-}
-
-.flash-side__how svg {
-  color: var(--teal);
-}
-
-.flash-side__how strong {
-  display: block;
-  margin: 8px 0 5px;
-  color: var(--ink);
-  font-size: 12.5px;
-}
-
-.flash-side__how p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 11.5px;
-  line-height: 1.55;
-}
-
-.flash-side__progress {
-  padding: 16px 17px;
-}
-
-.flash-side__progress > div:first-child {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.flash-side__progress span {
-  color: var(--muted);
-  font-size: 10.5px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.flash-side__progress strong {
-  color: var(--ink);
-  font-size: 13px;
-}
-
-.flash-side__bar {
-  height: 7px;
-  margin-top: 10px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--paper-2);
-}
-
-.flash-side__bar span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--teal), var(--wca-gold));
-  transition: width 0.4s cubic-bezier(0.2, 0.8, 0.25, 1);
-}
-
-/* ------------------------------------------------------------------ */
-/*  Purchased card skins                                               */
-/* ------------------------------------------------------------------ */
-
+/* Skins bought in the shop tint the card. */
 .flash-play--skin-mar {
   border-color: rgba(31, 111, 135, 0.65);
   background: linear-gradient(150deg, #e6f2f5, #f8fbfc 60%);
@@ -876,9 +697,9 @@
 }
 
 .flash-banner__face img {
-  width: auto;
-  max-width: 72%;
-  max-height: 72%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .flash-banner__timer {
@@ -940,22 +761,135 @@
 }
 
 /* ------------------------------------------------------------------ */
+/*  Theme picker                                                       */
+/* ------------------------------------------------------------------ */
+
+.flash-pick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flash-pick > li { display: flex; }
+
+.flash-tile {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 10px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 18px 36px -30px rgba(12, 55, 71, 0.55);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flash-tile:hover,
+.flash-tile:focus-visible {
+  border-color: var(--ink);
+  transform: translateY(-3px);
+  box-shadow: 0 26px 44px -28px rgba(12, 55, 71, 0.6);
+}
+
+.flash-tile__art {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #d7e6eb;
+}
+
+.flash-tile__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.flash-tile:hover .flash-tile__art img { transform: scale(1.05); }
+
+.flash-tile__art--mix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+
+.flash-tile__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 6px;
+}
+
+.flash-tile__copy strong {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.flash-tile__copy small {
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.flash-tile__count {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  min-width: 28px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(12, 55, 71, 0.9);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 720;
+  text-align: center;
+}
+
+.flash-tile--mix {
+  border-color: var(--wca-gold);
+  background: var(--wca-gold);
+  color: var(--wca-blue-ink);
+}
+
+.flash-tile--mix .flash-tile__copy small { color: rgba(12, 55, 71, 0.75); }
+
+.flash-tile__go {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(12, 55, 71, 0.92);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 720;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ */
 /*  Responsive                                                         */
 /* ------------------------------------------------------------------ */
 
 @media (max-width: 1020px) {
-  .flash-arena {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* Keep the whole card on screen above the mobile tab bar. */
-  .flash-play {
-    min-height: clamp(400px, calc(100dvh - 290px), 540px);
-  }
-
-  /* The top bar already carries combo and progress; keep the card alone here. */
-  .flash-side {
-    display: none;
+  .flash-visual {
+    padding: 38px 34px 32px;
   }
 }
 
@@ -966,18 +900,19 @@
   }
 
   .flash-visual {
-    min-height: 330px;
-    padding: 26px 24px;
+    min-height: 0;
+    padding: 34px 32px 22px;
   }
 
-  .flash-visual img {
-    max-width: 62%;
-    max-height: 62%;
-  }
+  .flash-stage { max-width: 520px; }
 
   .flash-panel {
     padding: 26px 24px 28px;
   }
+}
+
+@media (max-width: 880px) {
+  .flash-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 720px) {
@@ -1008,21 +943,35 @@
   }
 
   .flash-visual {
-    min-height: 300px;
-    padding: 22px 18px;
+    padding: 30px 22px 16px;
   }
+
+  .flash-photo {
+    border-width: 4px;
+    border-radius: 18px;
+  }
+
+  .flash-pick { gap: 11px; }
+
+  .flash-tile { padding: 8px 8px 13px; border-radius: 18px; }
+  .flash-tile__copy strong { font-size: 16px; }
+  .flash-tile__copy small { font-size: 11px; }
 
   .flash-count {
-    top: 12px;
-    right: 12px;
-    width: 76px;
-    height: 76px;
+    top: -18px;
+    right: -14px;
+    width: 72px;
+    height: 72px;
   }
 
-  .flash-count strong { font-size: 28px; }
-  .flash-count span { margin-top: -15px; font-size: 6.5px; }
+  .flash-reveal-tag {
+    top: -12px;
+    right: -10px;
+  }
 
-  .flash-visual__unit {
+  .flash-count strong { font-size: 30px; }
+
+  .flash-visual__cat {
     top: 12px;
     left: 12px;
   }
@@ -1064,9 +1013,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flash-visual img,
-  .flash-play.is-revealed .flash-visual img {
-    animation: none;
+  .flash-photo img,
+  .flash-tile,
+  .flash-tile__art img {
     transition: none;
   }
 

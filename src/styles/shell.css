@@ -728,21 +728,25 @@
 
 .vocab-tile__img {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
   width: 100%;
-  aspect-ratio: 1.2;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 4px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #d7e6eb;
 }
 
 .vocab-tile__img img {
-  width: auto;
-  max-width: 88%;
-  max-height: 88%;
-  transition: transform 0.24s var(--ease);
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s var(--ease);
 }
 
 .vocab-tile:hover .vocab-tile__img img {
-  transform: scale(1.08) rotate(-2deg);
+  transform: scale(1.06);
 }
 
 .vocab-tile__copy {
