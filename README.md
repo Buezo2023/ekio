@@ -102,7 +102,7 @@ No hace falta tocar el proyecto del Hub: cada app es un proyecto de Vercel indep
 
 ## Pendiente del propietario antes de abrir al público
 
-- **Licencia del audio**: los clips se generaron con ElevenLabs (`eleven_v4`). Confirmar que el plan de la cuenta permite el uso comercial y que cada voz de la biblioteca usada (Christian, Bill, Adam y las demás del reparto) también lo permite; si no, sustituirla por otra y volver a renderizar solo sus tandas.
+- **Licencia del audio**: los clips se generaron con ElevenLabs (`eleven_v4`) con una cuenta de pago. El propietario confirmó (11 dic 2026) que la licencia de pago permite el uso comercial, incluidas las voces de biblioteca del reparto (Christian, Bill, Adam y las demás). Si se cambia de plan o de voz, vuelve a confirmarlo.
 - **Términos de uso y aviso de privacidad** revisados por un abogado (el texto de privacidad de la app describe el funcionamiento local, pero no sustituye un documento legal).
 - **Derechos del contenido** "Basado en Fonética del Inglés para Hispanohablantes" (créditos en Ajustes).
 - **Control de acceso real** (opcional): requiere un servidor que valide y revoque códigos.
