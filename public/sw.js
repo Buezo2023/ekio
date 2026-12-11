@@ -15,7 +15,7 @@
  */
 
 const SHELL_CACHE = 'ekio-shell-v1';
-const MEDIA_CACHE = 'ekio-media-v1';
+const MEDIA_CACHE = 'ekio-media-v2';
 const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest'];
 const MEDIA = /^\/(audio|img|brand)\//;
 

@@ -1,24 +1,23 @@
 /**
- * Builds the audio manifest from the curriculum and renders every clip with a
- * small cast of neural (human-like) voices, so the platform sounds like
- * several narrators instead of one synthetic reader.
+ * Builds the audio manifest from the curriculum and checks that every clip exists.
  *
- * The clips are synthetic (Microsoft neural voices through edge-tts): call
- * them "audio del curso", never recordings of real people. Check the voice
- * licence before commercial use.
+ * The clips are synthetic voices rendered with ElevenLabs (eleven_v4): call
+ * them "audio del curso", never recordings of real people. The manifest assigns each
+ * text a narrator from a small cast per accent, so the platform sounds like several
+ * people instead of one reader. Rendering happens in ElevenLabs (see README, "Audio del
+ * curso"): batches of texts are generated per voice, split on silence with
+ * `scripts/audio-pack.py` and written to `public/audio/<accent>/<file>.mp3`.
  *
  * Usage:
- *   npm run audio:build              # generate manifest + render missing clips
- *   npm run audio:build -- --force   # re-render everything
- *   npm run audio:check              # verify only (CI): manifest up to date, no clip missing
+ *   npm run audio:build   # regenerate manifest + src/data/audio-manifest.ts, list missing clips
+ *   npm run audio:check   # verify only (CI): manifest up to date, no clip missing
  *
  * Output:
- *   public/audio/us/<file>.mp3       # en-US  (Ava / Andrew / Emma / Brian neural)
- *   public/audio/gb/<file>.mp3       # en-GB  (Sonia / Ryan / Libby / Thomas neural)
+ *   public/audio/us/<file>.mp3       # en-US
+ *   public/audio/gb/<file>.mp3       # en-GB
  *   src/data/audio-manifest.ts       # exact text -> file index used by the app
  */
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { UNITS, ALL_PAIRS, ALL_SENTENCES, SOUND_META, POSTER_WORDS } from '../src/data/curriculum.ts';
@@ -91,13 +90,20 @@ for (const [text, role] of EXTRA_TEXTS) add(text, role);
  * stable hash of the text so every rebuild assigns the same voice.
  */
 const VOICE_CAST = {
-  us: [
-    'en-US-AvaMultilingualNeural',
-    'en-US-AndrewMultilingualNeural',
-    'en-US-EmmaMultilingualNeural',
-    'en-US-BrianMultilingualNeural',
-  ],
-  gb: ['en-GB-SoniaNeural', 'en-GB-RyanNeural', 'en-GB-LibbyNeural', 'en-GB-ThomasNeural'],
+  us: ['Bella', 'Christian', 'Matilda', 'Bill'],
+  gb: ['Alice', 'Daniel', 'Lily', 'Adam'],
+};
+
+/** ElevenLabs voice ids for the cast (creative_list_voices, informative/educational). */
+const VOICE_IDS = {
+  Bella: 'hpp4J3VqNfWAUOO0d1Us',
+  Christian: 'x5jKBpAQmZ4pPWHh3xl6',
+  Matilda: 'XrExE9yKIg1WjnnlVkGX',
+  Bill: 'qPESHlSSuE2QWQXMt6DT',
+  Alice: 'Xb7hH8MSUJpSbSDYk0k2',
+  Daniel: 'onwK4e9ZLuTAKqWW03F9',
+  Lily: 'pFZP5JQG7iQjIQuC4Bku',
+  Adam: 'mumDCbCfG9zoJn4OhNpS',
 };
 
 const hash = (text) => {
@@ -149,7 +155,9 @@ for (const item of items) distribution[item.role] += 1;
 
 const manifest = {
   generatedAt: new Date().toISOString(),
+  engine: 'elevenlabs/eleven_v4',
   voices: VOICE_CAST,
+  voiceIds: VOICE_IDS,
   distribution,
   count: items.length,
   collisions: [...bySlug.entries()].filter(([, list]) => list.length > 1).length,
@@ -177,8 +185,6 @@ if (!checkOnly) {
   writeFileSync(path.join(projectRoot, 'scripts', 'audio-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
   writeFileSync(manifestTsPath, manifestTs);
 }
-
-const force = process.argv.includes('--force') ? ['--force'] : [];
 
 if (checkOnly) {
   // Verify only, without writing: the app's manifest matches the curriculum and
@@ -213,14 +219,14 @@ if (checkOnly) {
   process.exit(missing ? 1 : 0);
 }
 
-const result = spawnSync(
-  'python3',
-  [
-    path.join(projectRoot, 'scripts', 'generate_audio.py'),
-    '--manifest',
-    path.join(projectRoot, 'scripts', 'audio-manifest.json'),
-    ...force,
-  ],
-  { stdio: 'inherit' },
+// Build mode: the manifest is written; list the clips still to render in ElevenLabs.
+const todo = { us: 0, gb: 0 };
+for (const accent of ['us', 'gb']) {
+  for (const item of items) {
+    if (!existsSync(path.join(projectRoot, 'public', 'audio', accent, `${item.file}.mp3`))) todo[accent] += 1;
+  }
+}
+console.log(
+  `${items.length} texts · manifest written · still to render: ${todo.us} us, ${todo.gb} gb` +
+    (todo.us + todo.gb ? ' (see README, "Audio del curso")' : ''),
 );
-process.exit(result.status ?? 0);
